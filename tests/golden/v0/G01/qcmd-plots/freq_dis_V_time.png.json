@@ -1,0 +1,195 @@
+{
+ "axes": [
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 7,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": null,
+   "lines": [
+    {
+     "color": "#0000ffff",
+     "label": "1st",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#0000ffff",
+     "markerfacecolor": "#0000ffff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ffa500ff",
+     "label": "3rd",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#ffa500ff",
+     "markerfacecolor": "#ffa500ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#008000ff",
+     "label": "5th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#008000ff",
+     "markerfacecolor": "#008000ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ff0000ff",
+     "label": "7th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#ff0000ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#800080ff",
+     "label": "9th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#800080ff",
+     "markerfacecolor": "#800080ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#00ffffff",
+     "label": "11th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#00ffffff",
+     "markerfacecolor": "#00ffffff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ffc0cbff",
+     "label": "13th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#ffc0cbff",
+     "markerfacecolor": "#ffc0cbff",
+     "markersize": 1.0
+    }
+   ],
+   "texts": [],
+   "title": "",
+   "xlabel": "Time, $\\it{t}$ (s)",
+   "xscale": "linear",
+   "ylabel": "Change in frequency, $\\mathit{\u0394f_{n}}$ (Hz)",
+   "yscale": "linear"
+  },
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 7,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": null,
+   "lines": [
+    {
+     "color": "#1f77b4ff",
+     "label": "1st",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#0000ffff",
+     "markerfacecolor": "#00000000",
+     "markersize": 2.0
+    },
+    {
+     "color": "#ff7f0eff",
+     "label": "3rd",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#ffa500ff",
+     "markerfacecolor": "#00000000",
+     "markersize": 2.0
+    },
+    {
+     "color": "#2ca02cff",
+     "label": "5th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#008000ff",
+     "markerfacecolor": "#00000000",
+     "markersize": 2.0
+    },
+    {
+     "color": "#d62728ff",
+     "label": "7th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#00000000",
+     "markersize": 2.0
+    },
+    {
+     "color": "#9467bdff",
+     "label": "9th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#800080ff",
+     "markerfacecolor": "#00000000",
+     "markersize": 2.0
+    },
+    {
+     "color": "#8c564bff",
+     "label": "11th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#00ffffff",
+     "markerfacecolor": "#00000000",
+     "markersize": 2.0
+    },
+    {
+     "color": "#e377c2ff",
+     "label": "13th",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#ffc0cbff",
+     "markerfacecolor": "#00000000",
+     "markersize": 2.0
+    }
+   ],
+   "texts": [],
+   "title": "Change in Frequency vs Change in Dissipation",
+   "xlabel": "",
+   "xscale": "linear",
+   "ylabel": "Change in dissipation, $\\mathit{\u0394D_{n}}$ ($10^{-6}$)",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [
+  [
+   "1st",
+   "3rd",
+   "5th",
+   "7th",
+   "9th",
+   "11th",
+   "13th",
+   "1st",
+   "3rd",
+   "5th",
+   "7th",
+   "9th",
+   "11th",
+   "13th"
+  ]
+ ],
+ "savefig": {
+  "dpi": 250.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

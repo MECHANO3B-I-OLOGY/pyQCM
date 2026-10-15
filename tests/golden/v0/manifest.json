@@ -1,0 +1,1288 @@
+{
+ "version": "v0",
+ "created_with": {
+  "numpy": "1.24.3",
+  "pandas": "1.4.3",
+  "scipy": "1.9.3",
+  "matplotlib": "3.8.4",
+  "openpyxl": "3.1.4",
+  "xlrd": "2.0.1",
+  "python": "3.10.11",
+  "platform": "win32"
+ },
+ "git_head": "d9e4796818a86db5221aad0774c74ac523e1711b",
+ "impl": "legacy",
+ "scenarios": [
+  "G01",
+  "G02",
+  "G03",
+  "G04",
+  "G05",
+  "G06",
+  "G07",
+  "G08",
+  "G09"
+ ],
+ "artifacts": {
+  "G01/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G01/interactive/clean_first": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "0983e61fe38d57af39714612029f9226debd8f4c5dcbe6e39906ea248e5f2064",
+   "ref": null
+  },
+  "G01/interactive/clean_late": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "8322ae9c1154bcd80ed05c430126278c914329cd7aef817e7660318717d33d5b",
+   "ref": null
+  },
+  "G01/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "0d6d186a39da7ae36d3e2685853b6fa515afc80860f2cd54afbd0ef774f5d19c",
+   "ref": null
+  },
+  "G01/offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv": {
+   "stage": "offsets",
+   "kind": "csv",
+   "sha256": "3365c5fa24e91f86d952dfb3d3bb52e223be607180fd2ee89d853964e6560027",
+   "ref": null
+  },
+  "G01/qcmd-plots/RAW-dissipation-plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "be807aa7a986ccd49243f4b652f57deba6d8a10c5dcc477d17166e384a3fa6e8",
+   "ref": null
+  },
+  "G01/qcmd-plots/RAW-resonant-freq-plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "6dfb25e98ffffeae5f79f51ee07a061be271156e34ae7dd3e97e3e77b414b779",
+   "ref": null
+  },
+  "G01/qcmd-plots/derivative_deltad_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "fef7580dd1d9d7a77241ad62cb483c6a7e552852bab3d5f0ddbb1051152eadcc",
+   "ref": null
+  },
+  "G01/qcmd-plots/derivative_deltaf_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "990e93a8732b1b569613d966c454938b34289272cab2e4de47aa50e280d25428",
+   "ref": null
+  },
+  "G01/qcmd-plots/disp_V_freq_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "090025e1f5c315c11339723cf642bd990d918c2bcc65cafb8ac288f926e79d0b",
+   "ref": null
+  },
+  "G01/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "ebe112e73017985bedef2afa4f7c884acc57e55f2889b92cb516ec7a552763ae",
+   "ref": null
+  },
+  "G01/qcmd-plots/freq_dis_V_time.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "7f037452018181f5b315540d37d04acadf1925b372b64845dc542baa710e972e",
+   "ref": null
+  },
+  "G01/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "f094f15d190b326951a9bbcf3390fc15c009a423168dc2a86bd4a8c2e0131865",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Avg_Dd_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "8d0ba384af1dead279b27b436538c67f679f3c84275ad7c8e9c57f276cd6f603",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Avg_Dd_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d5aae100c0d1d186c80feab4a618c2f993cef6a5dbf6d900e8ce447c502c18cb",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Avg_Df_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "b883d3c0b83e4505b3377afb493da916d3c4a78a0358c98db0d7b64a2a5d2599",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Avg_Df_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "c181ac83bb8fddabcce424995475cf31ef0a401004f1585fa52d0994ce8a521a",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Sauerbrey_avgs_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "6ed649efc89884e2417c3f5f70b5dbb2311fa4f4a50c78633df8631f2bec24f2",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d5e51a7d4f8c3b81a5c06807d89e5c340a1bff4916ddf23500c57cbf0b3b8dc6",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Sauerbrey_fit_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "3f130c1d995cccb08e1e1d9ae1c6f1562b1208253cbdc40f1b81083b3749fab1",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "dc5aa2d9dc90691c48ce47598554cef39ba8cee9f514131211515277d21a67f8",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/crystal_thickness.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "7f919a4b0f591719e6497a8a5a46a1547f47c29360414247f2f27099825d650b",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_air_FREQ_first.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "5f54f99a368d4e3987c569f69b60abef6e3e7580d14c11e17401425f06dfd607",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_air_FREQ_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "b0c755e0897141ca4b8cd9148772c47608bd1b07bb8ff1ef06a33d94fde4b47b",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_air_FREQ_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d1118ee08fa39078cba1e7a4290c48ab62c23c972a1d36352767618094ea51f8",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_air_GAMMA_first.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "aa3f6bbf1d6869836502bbe8ec0e1229c1e05baf58ef9f13f2f5bcf932be7c25",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_air_GAMMA_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "5b56a38caccb025e5c97d78dc17884d7dae8521cb7c25e4fe56560eb61605717",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_air_GAMMA_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "f3f1c0138aa2f1bb54649b987bc5cde838222fadc3d75c3a056e17a4c668609e",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_liquid_first.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "370fba709245cdecaa82f909a61a5f541a3d2141e35b6b06ec2b799f8f306613",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_liquid_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "3ca3f33ef8fd365a26f5db07b34002c2bd726c3bba8b2728a9e54b2249f814e3",
+   "ref": null
+  },
+  "G01/qcmd-plots/modeling/thin_film_liquid_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "1f278e8148bdfcf1f071083eb279ba583c3741122f49d5283f87d68ff99ca0e4",
+   "ref": null
+  },
+  "G01/qcmd-plots/smoothed_deltad_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "e8d0c1dbea5980aac8c83b6c0a40cc61c0cee40c815647dd8bb2f941999763ea",
+   "ref": null
+  },
+  "G01/qcmd-plots/smoothed_deltaf_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "3e707323742146cc29314669abb2f7dbe175b33fffeec2deff0fa1c652c4781e",
+   "ref": null
+  },
+  "G01/qcmd-plots/temp_vs_time_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "0267ee276935e2b36a90916ebdadeabf74053f48e114200696d4eff1bb0a5faa",
+   "ref": null
+  },
+  "G01/raw_data/Formatted-QSM-I-BSA_1mgpml.csv": {
+   "stage": "format",
+   "kind": "csv",
+   "sha256": "ee7caecb09276d7ce2d7ee307863c4146c31af2fa26602a86ab1488489837de3",
+   "ref": null
+  },
+  "G01/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "5dd3ce5f6ad19f7074ee4ceaff56859bdf4ce5c61a838ca4e8004e71c3d5bbf0",
+   "ref": null
+  },
+  "G01/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "57c75d42975544db3a4b0ecec86d8237d8198feac3dddd41d23e1a84a27626df",
+   "ref": null
+  },
+  "G01/selected_ranges/crystal_thickness_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "90ddfcc5a8bae210759720249d501e009261d497460d0a0f2fb14e9ab77706d4",
+   "ref": null
+  },
+  "G01/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "7cb9e01fee8455986d9f3113f2d110663ceb469a51d4aa2189092bb1b864f938",
+   "ref": null
+  },
+  "G01/selected_ranges/thin_film_air_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "0dec4a52721d6974147044d2e2b33b7dd3d80c5d4a7a668421b0f1b93ecd3ae7",
+   "ref": null
+  },
+  "G01/selected_ranges/thin_film_liquid_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "aef9ae960c13fa84df88e15d082de76fa3b36a0c2e9262566afa6db31e28b8a0",
+   "ref": null
+  },
+  "G02/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G02/interactive/clean_late": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "8322ae9c1154bcd80ed05c430126278c914329cd7aef817e7660318717d33d5b",
+   "ref": null
+  },
+  "G02/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "0d6d186a39da7ae36d3e2685853b6fa515afc80860f2cd54afbd0ef774f5d19c",
+   "ref": null
+  },
+  "G02/offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv": {
+   "stage": "offsets",
+   "kind": "csv",
+   "sha256": "3365c5fa24e91f86d952dfb3d3bb52e223be607180fd2ee89d853964e6560027",
+   "ref": null
+  },
+  "G02/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "ebe112e73017985bedef2afa4f7c884acc57e55f2889b92cb516ec7a552763ae",
+   "ref": null
+  },
+  "G02/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "f094f15d190b326951a9bbcf3390fc15c009a423168dc2a86bd4a8c2e0131865",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Avg_Dd_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "8d0ba384af1dead279b27b436538c67f679f3c84275ad7c8e9c57f276cd6f603",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Avg_Dd_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d5aae100c0d1d186c80feab4a618c2f993cef6a5dbf6d900e8ce447c502c18cb",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Avg_Df_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "b883d3c0b83e4505b3377afb493da916d3c4a78a0358c98db0d7b64a2a5d2599",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Avg_Df_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "c181ac83bb8fddabcce424995475cf31ef0a401004f1585fa52d0994ce8a521a",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Sauerbrey_avgs_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "ff12d6c9ba9005435865dd8a7647fec675e50db5e8fe4e92c813435c07d76386",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "29944ba6e03ef03fa9bafb674543cfa9b60c6ae78e9e4dbb0a36709cf3b849c5",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Sauerbrey_fit_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "21f3451f286b5418ebe777644d197dab2d278d2274cb6618c4048efa7e156c3b",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "74947a795252cabc3cece4654356c7a8b447720f1183c16dc301da4b1081cd4a",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/crystal_thickness.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "47f5f2d6e8b0823b395490fcdd4ad3cc33e33276a3a7711c46fce7e3e48c382a",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/thin_film_air_FREQ_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "b0c755e0897141ca4b8cd9148772c47608bd1b07bb8ff1ef06a33d94fde4b47b",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/thin_film_air_FREQ_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d1118ee08fa39078cba1e7a4290c48ab62c23c972a1d36352767618094ea51f8",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/thin_film_air_GAMMA_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "423ab533b1a3facd363fe3ffa775d7012771167f82162f6bfec2a7dde175cf0d",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/thin_film_air_GAMMA_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "a56dc1f2413ccfdfb365644ba276dff2f6903c57c53c37a2017686b62cb3b547",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/thin_film_liquid_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d611fed96a4e9ac35b17ca7a12c94aade0557a0884c17f303ee24be9e4550cc3",
+   "ref": null
+  },
+  "G02/qcmd-plots/modeling/thin_film_liquid_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "5c6d8f027f6bb66701673a45ba6c736ad566cc10b7aa4b556a4f072236ec5453",
+   "ref": null
+  },
+  "G02/raw_data/Formatted-QSM-I-BSA_1mgpml.csv": {
+   "stage": "format",
+   "kind": "csv",
+   "sha256": "ee7caecb09276d7ce2d7ee307863c4146c31af2fa26602a86ab1488489837de3",
+   "ref": null
+  },
+  "G02/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "73eb5bacee6f4fb2b7050b6a1b9b17cb1b1955f3b489d24b0459cabffab9bbdd",
+   "ref": null
+  },
+  "G02/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "8e6c097475b93323db71b36496d8b0024fa26d25ca6863fdc683bf5c606f17c9",
+   "ref": null
+  },
+  "G02/selected_ranges/crystal_thickness_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "6ad196670c3bf211a04d6d6e4bbe23470b7774917aff18c69006aa8b2d7d0eab",
+   "ref": null
+  },
+  "G02/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "90801c4e39d8626dbd26c2480795a7c878006b144c6ea233876b6ad17abf233b",
+   "ref": null
+  },
+  "G02/selected_ranges/thin_film_air_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "6585ed306946a0b8cf951195523531f927e87ef95660190d6a6f61b40f7191ab",
+   "ref": null
+  },
+  "G02/selected_ranges/thin_film_liquid_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "14d75f5ea7b3f6bd27c22c46f47d28d3301b8e8a9e18331243f4de975a64adbc",
+   "ref": null
+  },
+  "G03/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G03/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "39ee55b070d4f2fb15851b3e708d1179d1c49c46870ff38f410b206e9673e684",
+   "ref": null
+  },
+  "G03/offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv": {
+   "stage": "offsets",
+   "kind": "csv",
+   "sha256": "3365c5fa24e91f86d952dfb3d3bb52e223be607180fd2ee89d853964e6560027",
+   "ref": null
+  },
+  "G03/qcmd-plots/derivative_deltad_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "1ce8b574e2e36f50667017b774959abdb00cff1caab822eaf1891bf9fdf6664c",
+   "ref": null
+  },
+  "G03/qcmd-plots/derivative_deltaf_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "71f9250b0d31a83b990f40c9a0a5f3b87f9b42c1ee629d472e9d6ef540be7c2e",
+   "ref": null
+  },
+  "G03/qcmd-plots/dissipation_derivatives.csv": {
+   "stage": "derivatives",
+   "kind": "csv",
+   "sha256": "321d5ac8720f2625f7df9a06614e891e747019d8253f84f7c2c90efc6ef5316a",
+   "ref": null
+  },
+  "G03/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "f265a62826f7f33f7019fce3a287df9c95286c690bf87dd7352078eaece54f57",
+   "ref": null
+  },
+  "G03/qcmd-plots/frequency_derivatives.csv": {
+   "stage": "derivatives",
+   "kind": "csv",
+   "sha256": "694bac235dbcee9b7e98bd5d251c61349c68daa345c53bf9c8093c393b9b0d98",
+   "ref": null
+  },
+  "G03/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "a8a1f4411422a02119a075f0f0c7fa749783593438bce365361d60b19715eced",
+   "ref": null
+  },
+  "G03/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d5e51a7d4f8c3b81a5c06807d89e5c340a1bff4916ddf23500c57cbf0b3b8dc6",
+   "ref": null
+  },
+  "G03/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "dc5aa2d9dc90691c48ce47598554cef39ba8cee9f514131211515277d21a67f8",
+   "ref": null
+  },
+  "G03/qcmd-plots/smoothed_deltad_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "80a37ca2fddb7ee5d4d0caa9aebcbd6e189296a2e02fa5afcbc81c532f8ff0b1",
+   "ref": null
+  },
+  "G03/qcmd-plots/smoothed_deltaf_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "f5fa223752379e0ee21e25c30adc168370f0eaf35e19d5abb52423827b7aa6ce",
+   "ref": null
+  },
+  "G03/qcmd-plots/temp_vs_time_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "d7bb1003fd79cce9c27981d37b11974e019c3da993725c7d4a7d0ada6a626866",
+   "ref": null
+  },
+  "G03/raw_data/Formatted-QSM-I-BSA_1mgpml.csv": {
+   "stage": "format",
+   "kind": "csv",
+   "sha256": "ee7caecb09276d7ce2d7ee307863c4146c31af2fa26602a86ab1488489837de3",
+   "ref": null
+  },
+  "G03/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "a99c327b3c3883e9f299bb7e2a6a1149c8a5e3d753afd012c620bb578fa3da3b",
+   "ref": null
+  },
+  "G03/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "147d3b38a57064cf62de2e4d0d1d83c7b3b042a7395124feda063eaaec001a33",
+   "ref": null
+  },
+  "G03/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "c2de2b2f6e21253991601760737d8720e84cf1eb1c5198f90f42a6e76ebc1fa6",
+   "ref": null
+  },
+  "G04/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G04/interactive/raw_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "110ddb2e070af0846950993fa6a92ddc87df5e2f00f445f851c243c6db27a84a",
+   "ref": null
+  },
+  "G04/offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv": {
+   "stage": "offsets",
+   "kind": "csv",
+   "sha256": "3365c5fa24e91f86d952dfb3d3bb52e223be607180fd2ee89d853964e6560027",
+   "ref": null
+  },
+  "G04/qcmd-plots/RAW-dissipation-plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "be807aa7a986ccd49243f4b652f57deba6d8a10c5dcc477d17166e384a3fa6e8",
+   "ref": null
+  },
+  "G04/qcmd-plots/RAW-resonant-freq-plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "6dfb25e98ffffeae5f79f51ee07a061be271156e34ae7dd3e97e3e77b414b779",
+   "ref": null
+  },
+  "G04/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "88482a9a8800c2f002e24c2580e18741875f90ac84daf2c24904e07590004961",
+   "ref": null
+  },
+  "G04/qcmd-plots/freq_dis_V_time.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "b8760cc3ea6b869429ad23bab7455eb452809825a49ff9aca7e6f334aed76936",
+   "ref": null
+  },
+  "G04/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "88311f73ce99befa3267e53e829d10868746ba8a461459bb03c5f682f8662939",
+   "ref": null
+  },
+  "G04/raw_data/Formatted-QSM-I-BSA_1mgpml.csv": {
+   "stage": "format",
+   "kind": "csv",
+   "sha256": "ee7caecb09276d7ce2d7ee307863c4146c31af2fa26602a86ab1488489837de3",
+   "ref": null
+  },
+  "G04/selected_ranges/raw_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "701baf79bea6d5a603d3b07a9fa93b653376cf92f0cf787553600a30f7a61091",
+   "ref": null
+  },
+  "G04/selected_ranges/raw_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "6f77d3161448e902d1a9b6c15171997c3a6b9a16bfdc96ce9a387698533ad2cd",
+   "ref": null
+  },
+  "G05/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G05/interactive/clean_first": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "93e17257c56fda3b583ef024a89a401ab0a55d4c4776dab4ad58a76e82003c7d",
+   "ref": null
+  },
+  "G05/interactive/clean_late": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "7ba97b720d7a97e3679bd11c4c030f6924643b29ee9b4ff1ab0d021df8673f0e",
+   "ref": null
+  },
+  "G05/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "cdb14c1bbe96238c8c2efa0cec1a2e2a9a664b3227cc98c109edb24dc03949ac",
+   "ref": null
+  },
+  "G05/qcmd-plots/derivative_deltad_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "b02bf1b8ad7accc0ad96be8387d2a7442c983958f01531550c0d4dbd1d35b84a",
+   "ref": null
+  },
+  "G05/qcmd-plots/derivative_deltaf_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "5b9169d9c8af18ed6f30d70b22be7fb6ca3a47fc5b1b5c8f343d5b59799ad8f4",
+   "ref": null
+  },
+  "G05/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "b029355cc72a1fc9ad1d6b703552cf431cbfe8f21fc998d943647c61b0f1762f",
+   "ref": null
+  },
+  "G05/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "0afc7b2ffb825cd9ee6d89115c34c21de178f8f9642a7c9d149efc10f5c7647f",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Avg_Dd_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "4083ff64b3051a4a35a9113a75e2be78d3d8628f89959e255e8264a8bd6dc6dc",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Avg_Dd_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "371f60fa51da17ccc330e17c679dec055da7aa8d589873d63f4ccbe7f09b4bf4",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Avg_Df_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "e20e632dfd2eaf3f37a7cf95bbd989cdf6366ece818a02f84a80268ea37da7fb",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Avg_Df_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "574fb937ed57ce316ad0b1822461118c7ce84f0d1781ede637240603db2741b2",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Sauerbrey_avgs_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "9be160118516a5c5b9cb7e8a1aeeafcc7d50cb41206b06d2a48f4d017cb41aa5",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "bd14d6fa31b648e33e1f9b8db084d371b331b84b5f4fb87653341ce3e7af50fb",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Sauerbrey_fit_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "2ff0b5460e11081485da65a79987ff795079177a81396d1a3c0cf815512afe05",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "3e7510a3baafa2ffee944f1115eb4a27cec2a50dcaf72b9d5dedb13513996a7d",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/crystal_thickness.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "31c856199c603717e5486475577c95e41d889ad8ec52e1d4540d09c95ae461b8",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_air_FREQ_first.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "3bed28a183cf7d5a79dcf0a2ba68f68f4805faeae95d703286b04be9f0ae763e",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_air_FREQ_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "8233ba391562844a5c65037b48d300eb239ea2d40b3dae9c656e648456a6a379",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_air_FREQ_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "986c9b962a3c2ff907c330beaa3f7c155bfef52339d7b71c77f56d7aee303c25",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_air_GAMMA_first.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "6584d1263bc36074cfe345f35265683048d85de8e1565bdc29300debe3a786ff",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_air_GAMMA_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "7d4e9bd6fe5b5c8e98edb162e31a2f3775fca226b31acb3691cfb8dd356e3bda",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_air_GAMMA_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "be29b8a573a74fc6b0a1bb2bb513c6eb4be65fbedbff6d4883fedad3f92803e7",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_liquid_first.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "4b8ae874ea03554e32c375ec5e3d2e3861458c4e99cef5d864e7c306a339e9fc",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_liquid_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "c951b195400c1729fd1d6c743eff1072e83e2200be1fdae74c2c32a25e78429d",
+   "ref": null
+  },
+  "G05/qcmd-plots/modeling/thin_film_liquid_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "c33bd5955161e8b3e724da07f57f683747d8903fc723c167a7634a4220e25666",
+   "ref": null
+  },
+  "G05/qcmd-plots/smoothed_deltad_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "af663576218c96872bf64766b8412ed7a09673516c19b62fd97ea19b7560505c",
+   "ref": null
+  },
+  "G05/qcmd-plots/smoothed_deltaf_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "c96af6d9f9b475134ec8d3b57e09b74ace6dd22601af5c1759308b803e139146",
+   "ref": null
+  },
+  "G05/qcmd-plots/temp_vs_time_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "009f57852dcc4de1cfa645b52d2e62ba674d154368786a19942bd67bab94a11e",
+   "ref": null
+  },
+  "G05/raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv": {
+   "stage": "format",
+   "kind": "csv",
+   "sha256": "f33fc0065c1d74a243a1a13fde14d89eecfd48939fcb73e60da0bc28aae53473",
+   "ref": null
+  },
+  "G05/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "4ed12bb79411d7f2e49739612245b7d3ba026cc2e3acbe5e77d079e6d932d189",
+   "ref": null
+  },
+  "G05/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "47ad4475b41af9edc30970b663faf56db5b144d52dd623b7acf463429cf694a6",
+   "ref": null
+  },
+  "G05/selected_ranges/crystal_thickness_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "914eee2c6499964f67d607ef4ae6fe2ab6e4d65a7b780acd1570293461461cbf",
+   "ref": null
+  },
+  "G05/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "ce6f2801b7d22ba68b35639bb853d2970fd667bac57eba34f2945f67f899ea22",
+   "ref": null
+  },
+  "G05/selected_ranges/thin_film_air_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "a45ff766d2128c638640e55e39fc33de8d3c52bf4588c43131fcae844398cd8c",
+   "ref": null
+  },
+  "G05/selected_ranges/thin_film_liquid_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "f0f5125d7d253aec29b6fac67cb8e7cb5f9d9a0cba1636c41dbbf803bd213b0c",
+   "ref": null
+  },
+  "G06/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G06/interactive/clean_late": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "db2b5040c8d615d90c88843219d37a50988260b13834f9a0ef9ef6c24c740b9b",
+   "ref": null
+  },
+  "G06/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "52523a3b9cd942b918bfaa74bd86691302cc8501dad22ecfa3c946455cb373da",
+   "ref": null
+  },
+  "G06/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "9014aeda7147c2899b4d0d7f45dcac77370d58e2ffeeed4bd291a989c432ebc9",
+   "ref": null
+  },
+  "G06/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "0cb07e1f77f703142dc9c24e7d7b4fd5a5c46c79b5e72014f929ba185e2c3570",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Avg_Dd_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "917d31970182ecb84c5073c46defc065b2b7946b87696693da684bd8b8b25c38",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Avg_Dd_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "8f641e6c035930d252d08ef534b9376ab52a31beca2c2e5144202f661b1cca4a",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Avg_Df_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "dcdbc9595d4ad9870230804c3a663e66a1e3147ae079cbb9602ebdc731cc840f",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Avg_Df_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "47d0c66343f8718f8dacb777ef24509f835a2ee6d394a0d269f404e3fc72bc03",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Sauerbrey_avgs_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "e37dd0be644002111d4f4473cb78727fe09199169f63cdbb4bdff41ba896b3e7",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "bf9cfd0a821d18a31ead076b632f94a4eef082bc3c84a2d7b6787abd29307d2e",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Sauerbrey_fit_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "7ed32788d60aea12b5f2697f1a766686f5e72abe1734675245996d8f2bdaf3c7",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "e568ec923d1f96ee5267bde1853f0b9b968bd2e7c5120bc1ce9017e8d88cd93c",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/crystal_thickness.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "7f919a4b0f591719e6497a8a5a46a1547f47c29360414247f2f27099825d650b",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/thin_film_air_FREQ_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "b27ac1ccc8edc47e52d674453e2eb2dbbce4ccff61b338d0fe8f0009dc6b08b2",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/thin_film_air_FREQ_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d42127f047a6e9758bf9cee6bd5a6bb8ad39a7cf63e4270e271355cb7233cba6",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/thin_film_air_GAMMA_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "ae96569cec0b09b99742ef65f632409ca7f7de1d84a54729dcc55c913d981083",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/thin_film_air_GAMMA_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "f6949b67023c2b586eee957ac2b5e52bec7bf77aade44df4198409c9fcb814a7",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/thin_film_liquid_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "7a7b5f12ede3754b6afa7320d523d7e6ae03be268d6ae9ada599a95e998a9314",
+   "ref": null
+  },
+  "G06/qcmd-plots/modeling/thin_film_liquid_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "a251d3a93327bc8b6ac1539adbc7d5b2b70f8ad08dc829438875414b319dab75",
+   "ref": null
+  },
+  "G06/raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv": {
+   "stage": "format",
+   "kind": "csv",
+   "sha256": "92449e138362463c1e4bdfe81637f4e01bd36389a82074c2373aa283ed6bbc4c",
+   "ref": null
+  },
+  "G06/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "b06ee1453a1f9d890c538af7de98f18ad2f6a9f1d83a182bdfb1cff42cf8db47",
+   "ref": null
+  },
+  "G06/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "f2508e446c0a6ce31772c4afea73ec11796073535f61e899a2ac17c54d51ea8b",
+   "ref": null
+  },
+  "G06/selected_ranges/crystal_thickness_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "90ddfcc5a8bae210759720249d501e009261d497460d0a0f2fb14e9ab77706d4",
+   "ref": null
+  },
+  "G06/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "5634cefc19b7be5a16f70da27b4af22ea3c8dac61e247252b5343dd2313a0ba6",
+   "ref": null
+  },
+  "G06/selected_ranges/thin_film_air_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "ca18c03b87c5db15cfb228ff0205ceef60712115f012a8cbb85d44073988a38b",
+   "ref": null
+  },
+  "G06/selected_ranges/thin_film_liquid_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "19efcb1e87d90722150d78d3c2cbe2e3a8ac97ac412b6fc7f519c029406e2bcb",
+   "ref": null
+  },
+  "G07/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G07/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "92c258c672d8f687f95507c5ffca37a7a8d70484d1598fd21545939822ab75f5",
+   "ref": null
+  },
+  "G07/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "297b6fadc0ecf09115f07ce8d57b6beba9cba21c0689251aa909a55b9e6235b6",
+   "ref": null
+  },
+  "G07/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "9a9194165d62f576a33dd98e8f8133415f4976ebb6fe46afda7bb84156c25bc4",
+   "ref": null
+  },
+  "G07/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "bd14d6fa31b648e33e1f9b8db084d371b331b84b5f4fb87653341ce3e7af50fb",
+   "ref": null
+  },
+  "G07/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "3e7510a3baafa2ffee944f1115eb4a27cec2a50dcaf72b9d5dedb13513996a7d",
+   "ref": null
+  },
+  "G07/qcmd-plots/modeling/thin_film_liquid_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "c33bd5955161e8b3e724da07f57f683747d8903fc723c167a7634a4220e25666",
+   "ref": null
+  },
+  "G07/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "8d766710a2b925f5f3d1dd04f6913dbb1863cb05f6485987be6a74e58ebe1315",
+   "ref": null
+  },
+  "G07/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "9287ac1a0b3d34b47019e71f0947ad95729fdd503aa1623496a75fc1995c6085",
+   "ref": null
+  },
+  "G07/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "688a4e1abfb3e54d10ea80fd5ab4b9dae99bbffb2abb65f52573c463c4f60880",
+   "ref": null
+  },
+  "G07/selected_ranges/thin_film_liquid_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "23e2f87cddceef1dc7f9261fbd1c5ffe57f53ff80e3e2d1a8dc1ca97f9319981",
+   "ref": null
+  },
+  "G08/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G08/interactive/clean_late": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "8f5ae976e660b7cc1c3deb928ed6596670c6d40ab169feda6d56d6d02542d258",
+   "ref": null
+  },
+  "G08/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "4a28671ffb4d015d5fd0eba32cc7f4d97e5ca0ac79fbfd5be30f1cfdf146d2fd",
+   "ref": null
+  },
+  "G08/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "1f1c9f93df3c2b22ba2e92e30bc39b388586b0e48f3a5050fd9447b3c624d511",
+   "ref": null
+  },
+  "G08/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "8ee31bae61b0b1dd1fe6df0ace9f845a5f5df41bb95fbcf12d950c027dad60af",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Avg_Dd_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "d1b9220df84e716b4a6ba5176192824c49d57c4f482e1edd9e3a652af50d40ce",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Avg_Dd_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "dd30f3a4c21e596bfc14f06aaf03a87e681572decd8f81db8ce17b313022421f",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Avg_Df_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "26afaeddf056bcf389bd7a50d7c9dbbe4f8c9f49470b777e2accff7b38725c3c",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Avg_Df_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "73bbf7571ea4ace70b2796b37a482c16cd0420dd0473d8605cd74edc0f19c0bb",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Sauerbrey_avgs_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "12197ec8880be121f8436f912700cdc1838c6f041cb4f822e2d0088777f0707d",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "60663fb502df018728fd8b82fa3bfe98a9c7771c68d9c7733e01b8a0b94907f1",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Sauerbrey_fit_range_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "cd61ec05f8c44e1c9057be1413547f010052bd0633d59f4525c6cb5f9bf93ee1",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "92bbce1449f838e5a5cfc88745b46a7846d5f9519e4e4d32f698294022e5645f",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/crystal_thickness.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "7f919a4b0f591719e6497a8a5a46a1547f47c29360414247f2f27099825d650b",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/thin_film_air_FREQ_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "4a788144b24640eeb536f13fdfb160078a9f48543794034a020d6063755ccb29",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/thin_film_air_FREQ_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "de3860acaefcb98697c0f81d16fa8991bd6b570b2716a5bb74c2b3a86ce69d3b",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/thin_film_air_GAMMA_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "8023068fa0c11616e40b1e519707be75c2e30b5be2920d32a29d127a9fd06ce0",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/thin_film_air_GAMMA_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "275cad73672604603a500dbc05f75e33a90a49105f34b758cdd01672bb89a5dd",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/thin_film_liquid_late.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "5b20f27ff58df81f99ae8374f237bfb550fdb02fc5d68dbbb90f7206f9668f33",
+   "ref": null
+  },
+  "G08/qcmd-plots/modeling/thin_film_liquid_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "c821fd6611b006a49e9a38419526ba6a23cdb6e7cb517e9836ab437164bed498",
+   "ref": null
+  },
+  "G08/raw_data/Formatted-BSA.1mgml-1.280723_QSD.csv": {
+   "stage": "format",
+   "kind": "csv",
+   "sha256": "5044e4e5d3e170e583841ab1726abdead6b6b144e5e69e71755984ea8a2a2367",
+   "ref": null
+  },
+  "G08/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "1a67fa4643eec7725d34fef6da86bd8cacadfc74164cb0a408ce7f12edb40c2c",
+   "ref": null
+  },
+  "G08/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "6005f53799611db82f90b3893dc221082d67e294799357879e69613877c0598e",
+   "ref": null
+  },
+  "G08/selected_ranges/crystal_thickness_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "90ddfcc5a8bae210759720249d501e009261d497460d0a0f2fb14e9ab77706d4",
+   "ref": null
+  },
+  "G08/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "0477223618e2c4d033e19ba13297c14bc695c59fc110675bc4a8d77e844b0d97",
+   "ref": null
+  },
+  "G08/selected_ranges/thin_film_air_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "059553c2bddab73ce6f172c45530c4acb6fe9aacc2249baa75cd51f4c769f25b",
+   "ref": null
+  },
+  "G08/selected_ranges/thin_film_liquid_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "0b364d69cf85fda82ca78d754988b49da75aa8e7b8adf24211502b2eab99201d",
+   "ref": null
+  },
+  "G09/events.json": {
+   "stage": "events",
+   "kind": "events",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "ref": null
+  },
+  "G09/interactive/clean_mid": {
+   "stage": "interactive",
+   "kind": "figure",
+   "sha256": "d828012d43b52e9a7a06f6dbbf814c381c082db21dde5514c827bbb32b62f9fc",
+   "ref": null
+  },
+  "G09/qcmd-plots/dissipation_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "96486a68e1da9125b44a2351d3311053571655976ae0c777fd34f765a50412f1",
+   "ref": null
+  },
+  "G09/qcmd-plots/frequency_plot.png": {
+   "stage": "figures",
+   "kind": "figure",
+   "sha256": "8ee31bae61b0b1dd1fe6df0ace9f845a5f5df41bb95fbcf12d950c027dad60af",
+   "ref": null
+  },
+  "G09/qcmd-plots/modeling/Sauerbrey_avgs_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "60663fb502df018728fd8b82fa3bfe98a9c7771c68d9c7733e01b8a0b94907f1",
+   "ref": null
+  },
+  "G09/qcmd-plots/modeling/Sauerbrey_fit_range_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "92bbce1449f838e5a5cfc88745b46a7846d5f9519e4e4d32f698294022e5645f",
+   "ref": null
+  },
+  "G09/qcmd-plots/modeling/thin_film_liquid_mid.png": {
+   "stage": "models",
+   "kind": "figure",
+   "sha256": "391bd921a394c3bf065871dfb3d55ce2a03645a2337717144588f961895975c1",
+   "ref": null
+  },
+  "G09/selected_ranges/clean_all_stats_dis.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "fe4f2f6bf70b4a0aa053015d8de2670c38d42f2d60aa1975f50af0bac528821f",
+   "ref": null
+  },
+  "G09/selected_ranges/clean_all_stats_rf.csv": {
+   "stage": "stats",
+   "kind": "csv",
+   "sha256": "880ce0b5913943ff3f1e5a031b2680164a4a238dec9b991f54a99d5ea24df29c",
+   "ref": null
+  },
+  "G09/selected_ranges/sauerbrey_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "3d68c8b6db81da1e15e071d8e414956f74e2ebaf50deb6138175a5887a7ea536",
+   "ref": null
+  },
+  "G09/selected_ranges/thin_film_liquid_output.csv": {
+   "stage": "models",
+   "kind": "csv",
+   "sha256": "968fb3e5bbe20ead7ba2a2901fdedb209c36c20f7e004a47a14306245b28d43d",
+   "ref": null
+  }
+ }
+}

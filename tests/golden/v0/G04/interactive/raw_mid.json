@@ -1,0 +1,88 @@
+{
+ "axes": [
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 2,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "frequency drift: -1.3985e-03 Hz/s"
+   ],
+   "lines": [
+    {
+     "color": "#008000ff",
+     "label": "_child0",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#008000ff",
+     "markerfacecolor": "#008000ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ff0000ff",
+     "label": "frequency drift: -1.3985e-03 Hz/s",
+     "linestyle": "-",
+     "marker": "None",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#ff0000ff",
+     "markersize": 6.0
+    }
+   ],
+   "texts": [],
+   "title": "",
+   "xlabel": "",
+   "xscale": "linear",
+   "ylabel": "",
+   "yscale": "linear"
+  },
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 2,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "dissipation drift: -4.8753e-12 1/s"
+   ],
+   "lines": [
+    {
+     "color": "#0000ffff",
+     "label": "_child0",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#0000ffff",
+     "markerfacecolor": "#0000ffff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ff0000ff",
+     "label": "dissipation drift: -4.8753e-12 1/s",
+     "linestyle": "-",
+     "marker": "None",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#ff0000ff",
+     "markersize": 6.0
+    }
+   ],
+   "texts": [],
+   "title": "",
+   "xlabel": "",
+   "xscale": "linear",
+   "ylabel": "",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "suptitle": ""
+}

@@ -1,0 +1,8 @@
+overtone,avg_Df,avg_Df_err,avg_Df_FIT,avg_Dm,avg_Dm_err,C,range_name,data_source
+1,-9.26566696E+00,7.61910157E+00,-7.38921974E+00,1.66833715E+02,1.37186349E+02,-1.80055808E+01,mid,sample_generations/qsense-bsa-after/Formatted-BSA.1mgml-1.280723-unprotected.csv
+3,-1.19434299E+01,2.12828066E+01,-1.37026066E+01,7.16827976E+01,1.27736431E+02,-1.80055808E+01,mid,sample_generations/qsense-bsa-after/Formatted-BSA.1mgml-1.280723-unprotected.csv
+5,-1.96606159E+01,3.47346299E+01,-2.00159934E+01,7.08001616E+01,1.25083437E+02,-1.80055808E+01,mid,sample_generations/qsense-bsa-after/Formatted-BSA.1mgml-1.280723-unprotected.csv
+7,-2.59530811E+01,4.72309026E+01,-2.63293803E+01,6.67571856E+01,1.21488547E+02,-1.80055808E+01,mid,sample_generations/qsense-bsa-after/Formatted-BSA.1mgml-1.280723-unprotected.csv
+9,-3.24257698E+01,5.96015341E+01,-3.26427672E+01,6.48716464E+01,1.19240026E+02,-1.80055808E+01,mid,sample_generations/qsense-bsa-after/Formatted-BSA.1mgml-1.280723-unprotected.csv
+11,-3.94777565E+01,7.15705194E+01,-3.89561540E+01,6.46199940E+01,1.17151706E+02,-1.80055808E+01,mid,sample_generations/qsense-bsa-after/Formatted-BSA.1mgml-1.280723-unprotected.csv
+13,-4.55793419E+01,8.29483740E+01,-4.52695409E+01,6.31294248E+01,1.14887204E+02,-1.80055808E+01,mid,sample_generations/qsense-bsa-after/Formatted-BSA.1mgml-1.280723-unprotected.csv

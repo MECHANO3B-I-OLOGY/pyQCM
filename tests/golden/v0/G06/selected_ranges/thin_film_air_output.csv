@@ -1,0 +1,15 @@
+sq_overtones,delta_gamma_norm,delta_gamma_norm_fit,delta_freqs_norm,delta_freq_norm_fit,range_name,data_source
+1,-2.45164936E+00,-3.21182213E-01,-2.45164936E+00,-3.21182213E-01,mid,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+9,6.87930725E-01,-2.60466232E-01,6.87930725E-01,-2.60466232E-01,mid,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+25,6.62302837E-01,-1.39034269E-01,6.62302837E-01,-1.39034269E-01,mid,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+49,6.09217265E-01,4.31136757E-02,6.09217265E-01,4.31136757E-02,mid,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+81,5.59577971E-01,2.85977602E-01,5.59577971E-01,2.85977602E-01,mid,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+121,5.63998358E-01,5.89557509E-01,5.63998358E-01,5.89557509E-01,mid,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+169,5.20441674E-01,9.53853398E-01,5.20441674E-01,9.53853398E-01,mid,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+1,2.78034311E+00,2.79269189E+00,2.78034311E+00,2.79269189E+00,late,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+9,2.81321956E+00,2.79098059E+00,2.81321956E+00,2.79098059E+00,late,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+25,2.83815562E+00,2.78755799E+00,2.83815562E+00,2.78755799E+00,late,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+49,2.73037226E+00,2.78242409E+00,2.73037226E+00,2.78242409E+00,late,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+81,2.71082056E+00,2.77557890E+00,2.71082056E+00,2.77557890E+00,late,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+121,2.83317355E+00,2.76702241E+00,2.83317355E+00,2.76702241E+00,late,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv
+169,2.74692582E+00,2.75675461E+00,2.74692582E+00,2.75675461E+00,late,raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv

@@ -1,0 +1,69 @@
+{
+ "axes": [
+  {
+   "collections": [
+    {
+     "edgecolors": [
+      "#000000ff"
+     ],
+     "type": "LineCollection"
+    }
+   ],
+   "containers": [
+    "ErrorbarContainer"
+   ],
+   "counts": {
+    "collections": 1,
+    "containers": 1,
+    "images": 0,
+    "lines": 3,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "Linear fit:\ny = -0.0004x + 0.1266\nR\u00b2 = 0.2733"
+   ],
+   "lines": [
+    {
+     "color": "#000000ff",
+     "label": "_child0",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#000000ff",
+     "markerfacecolor": "#000000ff",
+     "markersize": 4.0
+    },
+    {
+     "color": "#000000ff",
+     "label": "_nolegend_",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#000000ff",
+     "markerfacecolor": "#000000ff",
+     "markersize": 6.0
+    },
+    {
+     "color": "#ff0000ff",
+     "label": "Linear fit:\ny = -0.0004x + 0.1266\nR\u00b2 = 0.2733",
+     "linestyle": "-",
+     "marker": "None",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#ff0000ff",
+     "markersize": 6.0
+    }
+   ],
+   "texts": [],
+   "title": "Thin Film in Air for range: first",
+   "xlabel": "$\\mathit{n^2}$",
+   "xscale": "linear",
+   "ylabel": "Normalized change in frequency, $\\frac{\\mathit{\\Delta}f_{n}}{\\mathit{n}}$ Hz",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "savefig": {
+  "dpi": 200.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

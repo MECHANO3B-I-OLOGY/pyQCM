@@ -1,5 +1,6 @@
 .bratadio_venv
 .vscode
+.claude
 
 qcmd-plots/*.png
 qcmd-plots/*.tiff
@@ -21,6 +22,8 @@ selected_ranges/*
 
 #Qsense files(for testing purposes)
 *.qsd
+
+tests/golden/.staging-*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

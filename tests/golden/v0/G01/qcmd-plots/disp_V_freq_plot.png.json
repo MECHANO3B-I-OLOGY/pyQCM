@@ -1,0 +1,102 @@
+{
+ "axes": [
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 7,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "1st",
+    "3rd",
+    "5th",
+    "7th",
+    "9th",
+    "11th",
+    "13th"
+   ],
+   "lines": [
+    {
+     "color": "#1f77b4ff",
+     "label": "1st",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#1f77b4ff",
+     "markerfacecolor": "#1f77b4ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ff7f0eff",
+     "label": "3rd",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#ff7f0eff",
+     "markerfacecolor": "#ff7f0eff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#2ca02cff",
+     "label": "5th",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#2ca02cff",
+     "markerfacecolor": "#2ca02cff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#d62728ff",
+     "label": "7th",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#d62728ff",
+     "markerfacecolor": "#d62728ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#9467bdff",
+     "label": "9th",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#9467bdff",
+     "markerfacecolor": "#9467bdff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#8c564bff",
+     "label": "11th",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#8c564bff",
+     "markerfacecolor": "#8c564bff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#e377c2ff",
+     "label": "13th",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#e377c2ff",
+     "markerfacecolor": "#e377c2ff",
+     "markersize": 1.0
+    }
+   ],
+   "texts": [],
+   "title": "QCM-D Dissipation",
+   "xlabel": "Change in frequency, $\\mathit{\u0394f_{n}}$ (Hz)",
+   "xscale": "linear",
+   "ylabel": "Change in dissipation, $\\mathit{\u0394D_{n}}$ ($10^{-6}$)",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "savefig": {
+  "dpi": 200.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

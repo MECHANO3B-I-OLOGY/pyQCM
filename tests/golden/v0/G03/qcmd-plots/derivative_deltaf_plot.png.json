@@ -1,0 +1,102 @@
+{
+ "axes": [
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 7,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "1st d(\u0394f)/dt",
+    "3rd d(\u0394f)/dt",
+    "5th d(\u0394f)/dt",
+    "7th d(\u0394f)/dt",
+    "9th d(\u0394f)/dt",
+    "11th d(\u0394f)/dt",
+    "13th d(\u0394f)/dt"
+   ],
+   "lines": [
+    {
+     "color": "#0000ffff",
+     "label": "1st d(\u0394f)/dt",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#0000ffff",
+     "markerfacecolor": "#0000ffff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ffa500ff",
+     "label": "3rd d(\u0394f)/dt",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#ffa500ff",
+     "markerfacecolor": "#ffa500ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#008000ff",
+     "label": "5th d(\u0394f)/dt",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#008000ff",
+     "markerfacecolor": "#008000ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ff0000ff",
+     "label": "7th d(\u0394f)/dt",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#ff0000ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#800080ff",
+     "label": "9th d(\u0394f)/dt",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#800080ff",
+     "markerfacecolor": "#800080ff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#00ffffff",
+     "label": "11th d(\u0394f)/dt",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#00ffffff",
+     "markerfacecolor": "#00ffffff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ffc0cbff",
+     "label": "13th d(\u0394f)/dt",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#ffc0cbff",
+     "markerfacecolor": "#ffc0cbff",
+     "markersize": 1.0
+    }
+   ],
+   "texts": [],
+   "title": "Derivative of \u0394f vs Time",
+   "xlabel": "Time, $\\it{t}$ (hr)",
+   "xscale": "linear",
+   "ylabel": "d(\u0394f)/dt",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "savefig": {
+  "dpi": 200.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

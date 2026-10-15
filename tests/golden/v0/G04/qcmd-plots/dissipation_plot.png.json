@@ -1,0 +1,52 @@
+{
+ "axes": [
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 2,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "1st",
+    "3rd"
+   ],
+   "lines": [
+    {
+     "color": "#0000ffff",
+     "label": "1st",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#0000ffff",
+     "markerfacecolor": "#0000ffff",
+     "markersize": 1.0
+    },
+    {
+     "color": "#ffa500ff",
+     "label": "3rd",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#ffa500ff",
+     "markerfacecolor": "#ffa500ff",
+     "markersize": 1.0
+    }
+   ],
+   "texts": [],
+   "title": "QCM-D Dissipation",
+   "xlabel": "Time, $\\it{t}$ (s)",
+   "xscale": "linear",
+   "ylabel": "Change in dissipation, $\\mathit{\u0394D_{n}}$ ($10^{-6}$)",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "savefig": {
+  "dpi": 200.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

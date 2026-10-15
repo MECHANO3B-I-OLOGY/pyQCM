@@ -1,11 +1,11 @@
 name: Build standalone apps
 
-# - every push to the default branch and every pull request: build + smoke test Windows, macOS, and Linux apps, upload as workflow artifacts
+# - every push to the default branch or `refactor`, and every pull request: build + smoke test Windows, macOS, and Linux apps, upload as workflow artifacts
 # - pushing a version tag (e.g. b.1.4.0): also creates a DRAFT GitHub Release with the app archives attached,
 #   review it on the Releases page and click 'Publish release' to make it the download users get
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, refactor]
     tags: ['b.*']
   pull_request:
   workflow_dispatch:
@@ -191,6 +191,51 @@ jobs:
           name: pyQCM-Linux-x86_64
           path: pyQCM-Linux-x86_64.tar.gz
           retention-days: 30
+
+  tests:
+    name: Tests (${{ matrix.os }}, ${{ matrix.deps }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+        deps: [pinned, new]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+          cache-dependency-path: requirements-${{ matrix.deps }}.txt
+
+      - name: Install system packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libtk8.6
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          if [ "${{ matrix.deps }}" = "pinned" ]; then
+            pip install -r requirements-pinned.txt -c constraints-pinned.txt pytest pillow
+          else
+            pip install -r requirements-new.txt pytest pillow
+          fi
+
+      - name: Require exact parity mode
+        # only the Windows pinned leg can match the legacy numbers bit for bit
+        if: matrix.os == 'windows-latest' && matrix.deps == 'pinned'
+        shell: bash
+        run: echo "PYQCM_EXPECT_EXACT=1" >> "$GITHUB_ENV"
+
+      - name: Run tests
+        run: pytest tests
 
   release:
     name: Draft GitHub Release
