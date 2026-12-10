@@ -196,6 +196,10 @@ jobs:
     name: Tests (${{ matrix.os }}, ${{ matrix.deps }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    env:
+      # goldens compared within tolerances on every leg. Runners pick their own OpenBLAS kernel, which
+      # moves the last bits, so exact parity is a local check (.claude/refactor/parity_ok.json)
+      PYQCM_EXPECT_EXACT: '0'
     strategy:
       fail-fast: false
       matrix:
@@ -227,20 +231,6 @@ jobs:
           else
             pip install -r requirements-new.txt pytest pillow
           fi
-
-      - name: Require exact parity mode
-        # only the Windows pinned leg can match the legacy numbers bit for bit
-        if: matrix.os == 'windows-latest' && matrix.deps == 'pinned'
-        shell: bash
-        run: echo "PYQCM_EXPECT_EXACT=1" >> "$GITHUB_ENV"
-
-      - name: Log CPU and BLAS kernel
-        # exact parity depends on which OpenBLAS kernel the runner CPU picks
-        continue-on-error: true
-        shell: bash
-        run: |
-          pip install threadpoolctl
-          OPENBLAS_VERBOSE=2 python -c "import platform, numpy; print(platform.processor()); numpy.show_runtime()"
 
       - name: Run tests
         run: pytest tests

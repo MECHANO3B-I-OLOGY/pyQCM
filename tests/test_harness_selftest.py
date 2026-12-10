@@ -263,6 +263,10 @@ def test_exact_mode_expect_flag_fails_on_mismatch(monkeypatch: pytest.MonkeyPatc
     with pytest.raises(AssertionError, match=EXPECT_EXACT_ENV):
         exact_mode(off)
 
+    # 0 forces toleranced even when the env matches
+    monkeypatch.setenv(EXPECT_EXACT_ENV, '0')
+    assert not exact_mode({'created_with': env_versions()})
+
 
 @pytest.mark.parametrize('exact', [True, False])
 def test_quantity_key_without_rule_raises(tmp_path: Path, exact: bool) -> None:

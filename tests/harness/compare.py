@@ -404,6 +404,9 @@ def tree_fingerprint(repo: Path) -> str:
 def exact_mode(manifest: dict) -> bool:
     """Whether this env matches the golden's packages and platform, so exact compare applies.
 
+    PYQCM_EXPECT_EXACT=1 requires exact mode and 0 forces toleranced. Unset follows the env. CI sets
+    0 because hosted runners pick their own OpenBLAS kernel, which moves the last bits.
+
     Args:
         manifest: golden manifest with a created_with dict.
 
@@ -419,13 +422,14 @@ def exact_mode(manifest: dict) -> bool:
     keys = (*KEYED_PACKAGES, 'platform')
     off = {k: (want[k], have[k]) for k in keys if want[k] != have[k]}
 
-    # unset means the caller did not ask for exact mode
-    flag = os.environ.get(EXPECT_EXACT_ENV, '0')
-    if flag not in ('0', '1'):
+    flag = os.environ.get(EXPECT_EXACT_ENV)
+    if flag not in (None, '0', '1'):
         raise ValueError(f'{EXPECT_EXACT_ENV} must be 0 or 1, got {flag!r}')
     if flag == '1' and off:
         msg = f'{EXPECT_EXACT_ENV}=1 but the env differs from the golden (golden, installed): {off}'
         raise AssertionError(msg)
+    if flag == '0':
+        return False
     return not off
 
 

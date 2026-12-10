@@ -14,7 +14,7 @@
     - running from source creates them with headers, like the apps do
 - fresh installs seed crystal_thickness_output.csv with its crystal_thickness(mm) column
 - added tests for mixed saved ranges and for an empty overtone, on synthetic data
-- the tests job logs the runner CPU and BLAS kernel, to chase an exact-match test that fails on some Windows runners
+- CI compares the golden outputs within tolerances on every runner, since hosted runners pick different BLAS kernels and differ from the goldens in the last bits. Exact parity stays a local check
 
 #### Colossal Refactor and Bug Fixing
 - started refactoring main.py and src/ into a package, with every change in output numbers checked against saved reference outputs
