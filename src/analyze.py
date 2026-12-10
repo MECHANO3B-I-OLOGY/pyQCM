@@ -911,6 +911,8 @@ def interactive_plot_analysis(fn, df, range, imin, imax, which_plot, which_fmt):
 
     range_statistics(df, imin, imax, which_plot, range[which_fmt], which_fmt, fn)
 
+NO_RANGE_NAME_MSG = "No range name confirmed. Type a range name and press Confirm range, then select the range again."
+
 def interactive_plot(input, selected_df, x_time, time_col, data_fmt):
     """main function for handling interactive plot, all other int plot related functions called from here
 
@@ -933,8 +935,9 @@ def interactive_plot(input, selected_df, x_time, time_col, data_fmt):
 
 
     def update_text(event):
-        if input.which_range_selecting == '':
+        if input.which_range_selecting[which_fmt] == '':
             print("** WARNING: NO RANGE SELECTED VALUES WILL NOT BE ACCOUNTED FOR")
+            Exceptions.warning_popup(NO_RANGE_NAME_MSG)
             return
         text = x_entry.get()
         try:
@@ -960,10 +963,11 @@ def interactive_plot(input, selected_df, x_time, time_col, data_fmt):
     canvas.get_tk_widget().pack()
 
     def on_clean_select(xmin, xmax):
-        if input.which_range_selecting == '':
+        if input.which_range_selecting[which_fmt] == '':
             print("** WARNING: NO RANGE SELECTED VALUES WILL NOT BE ACCOUNTED FOR")
+            Exceptions.warning_popup(NO_RANGE_NAME_MSG)
             return
-        
+
         imin, imax = update_interactive_plot(spans, int_plot, int_ax1_zoom, int_ax2_zoom, plot_customs,
                                   xmin, xmax, x_time, y_rf, y_dis, plot_customs['time_scale'])
         interactive_plot_analysis(int_plot_analysis.formatted_fn, selected_df, input.which_range_selecting,
@@ -1119,6 +1123,7 @@ def analyze_data(input):
                       "\nPlease either uncheck these overtones, or check file for missing data and try again"
                 Exceptions.error_popup(msg)
                 print(msg)
+                raise Exceptions.AnalysisAbortedException(msg)
 
             # normalize by overtone
             if input.will_normalize_F:

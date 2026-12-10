@@ -234,6 +234,14 @@ jobs:
         shell: bash
         run: echo "PYQCM_EXPECT_EXACT=1" >> "$GITHUB_ENV"
 
+      - name: Log CPU and BLAS kernel
+        # exact parity depends on which OpenBLAS kernel the runner CPU picks
+        continue-on-error: true
+        shell: bash
+        run: |
+          pip install threadpoolctl
+          OPENBLAS_VERBOSE=2 python -c "import platform, numpy; print(platform.processor()); numpy.show_runtime()"
+
       - name: Run tests
         run: pytest tests
 

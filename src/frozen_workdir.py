@@ -31,7 +31,7 @@ STATS_FILE_HEADERS = {
     'sauerbrey_output.csv': "overtone,avg_Df,avg_Df_err,avg_Df_FIT,avg_Dm,avg_Dm_err,C,range_name,data_source",
     'thin_film_liquid_output.csv': "n*Df,bandwidth_shift,bandwidth_shift_FIT,range_name,data_source",
     'thin_film_air_output.csv': "sq_overtones,delta_gamma_norm,delta_gamma_norm_fit,delta_freqs_norm,delta_freq_norm_fit,range_name,data_source",
-    'crystal_thickness_output.csv': "overtone,offset_vals,offset_vals_FIT",
+    'crystal_thickness_output.csv': "overtone,offset_vals,offset_vals_FIT,crystal_thickness(mm)",
 }
 
 
@@ -74,13 +74,26 @@ def copy_missing_files(src, dst):
                 shutil.copy2(os.path.join(root, fn), target)
 
 
+def seed_output_files(workdir):
+    """create the output folders and header-only stats files that are missing in workdir"""
+    for name in OUTPUT_DIRS:
+        (workdir / name).mkdir(parents=True, exist_ok=True)
+
+    for fn, header in STATS_FILE_HEADERS.items():
+        stats_fp = workdir / 'selected_ranges' / fn
+        if not stats_fp.exists():
+            stats_fp.write_text(header + '\n')
+
+
 def setup_frozen_workdir():
     """when running as a standalone app, change into a writable data folder populated with the default files
+    when running from source, only the output folders and stats files are seeded, in the current folder
 
     Returns:
         Path: the working directory the software will read from and write to
     """
     if not is_frozen():
+        seed_output_files(Path.cwd())
         return Path.cwd()
 
     workdir = next((folder for folder in candidate_workdirs() if is_writable(folder)), None)
@@ -94,13 +107,7 @@ def setup_frozen_workdir():
         if (bundle_dir / name).is_dir():
             copy_missing_files(bundle_dir / name, workdir / name)
 
-    for name in OUTPUT_DIRS:
-        (workdir / name).mkdir(parents=True, exist_ok=True)
-
-    for fn, header in STATS_FILE_HEADERS.items():
-        stats_fp = workdir / 'selected_ranges' / fn
-        if not stats_fp.exists():
-            stats_fp.write_text(header + '\n')
+    seed_output_files(workdir)
 
     os.chdir(workdir)
     print(f"pyQCM data folder: {workdir}")

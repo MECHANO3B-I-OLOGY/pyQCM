@@ -4,6 +4,8 @@ Created: 12/30/2022
 Last Modified: 1/5/2024
 """
 
+import os
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -81,6 +83,25 @@ def remove_unselected_rows(df):
 def get_label_source(df, label):
     """data_source of the rows of one range label, '|'-joined when several files contribute"""
     return '|'.join(df.loc[df['range_name'] == label, 'data_source'].unique())
+NO_SAVED_RANGES_MSG = "No saved ranges found. Select a range in the interactive plot and press Confirm range first."
+
+def read_saved_ranges(fn, **kwargs):
+    """read a stats csv written by the interactive plot, raising a clear error when no range was saved
+    a missing file, a 0 byte file, and a header only file all count as no saved ranges
+    """
+    if not os.path.isfile(fn) or os.path.getsize(fn) == 0:
+        raise ValueError(NO_SAVED_RANGES_MSG)
+    df = pd.read_csv(fn, **kwargs)
+    if df.empty:
+        raise ValueError(NO_SAVED_RANGES_MSG)
+    return df
+
+def drop_unnamed_ranges(df):
+    """drop stats rows saved without a confirmed range name, raising when no named range is left"""
+    df = df[df['range_name'].notna() & (df['range_name'].astype(str).str.strip() != '')]
+    if df.empty:
+        raise ValueError(NO_SAVED_RANGES_MSG)
+    return df
 
 def linear(x, m, b):
     """linear equation y = mx + b used for linear regression"""
@@ -520,8 +541,8 @@ def thin_film_liquid_analysis(which_plot, use_theoretical_vals, latex_installed)
     print("Performing thin film in liquid analysis...")
 
     # grab statistical data of overtones from files generated in interactive plot
-    rf_df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv", index_col=0)
-    dis_df = pd.read_csv("selected_ranges/clean_all_stats_dis.csv", index_col=0)
+    rf_df = drop_unnamed_ranges(read_saved_ranges("selected_ranges/clean_all_stats_rf.csv", index_col=0))
+    dis_df = drop_unnamed_ranges(read_saved_ranges("selected_ranges/clean_all_stats_dis.csv", index_col=0))
 
     # grab all unique labels from dataset
     labels = rf_df['range_name'].unique()
@@ -596,8 +617,8 @@ def thin_film_air_analysis(which_plot, use_theoretical_vals, latex_installed):
     print("Performing thin film in liquid analysis...")
 
     # grab statistical data of overtones from files generated in interactive plot
-    rf_df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv", index_col=0)
-    dis_df = pd.read_csv("selected_ranges/clean_all_stats_dis.csv", index_col=0)
+    rf_df = drop_unnamed_ranges(read_saved_ranges("selected_ranges/clean_all_stats_rf.csv", index_col=0))
+    dis_df = drop_unnamed_ranges(read_saved_ranges("selected_ranges/clean_all_stats_dis.csv", index_col=0))
 
     # grab all unique labels from dataset
     labels = rf_df['range_name'].unique()
@@ -697,8 +718,9 @@ def gordon_kanazawa(user_input):
     stats_out_fn = 'selected_ranges/gordon-kanazawa_output.csv'                
 
     # grab data from file
-    stats_df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv")
+    stats_df = read_saved_ranges("selected_ranges/clean_all_stats_rf.csv")
     stats_df = remove_unselected_rows(stats_df) # remove freq rows with 0 (unselected rows)
+    stats_df = drop_unnamed_ranges(stats_df) # ranges saved without a confirmed name
     labels = stats_df['range_name'].unique()
     print(labels)
     overtone_labels = stats_df['overtone'].unique() # overtone number (x)
@@ -892,13 +914,12 @@ def sauerbrey(use_theoretical_vals):
     print("Analyzing Sauerbrey equation...")
 
     # grabbing df from csv
-    df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv")
+    df = read_saved_ranges("selected_ranges/clean_all_stats_rf.csv")
     df = remove_unselected_rows(df) # remove freq rows with 0 (unselected rows)
+    df = drop_unnamed_ranges(df) # ranges saved without a confirmed name
     labels = df['range_name'].unique()
-    overtones = df['overtone'].unique() # overtone number (x)
-    overtones = np.asarray([get_num_from_string(ov) for ov in overtones]) # get just the number from overtone labels
     sources = df['data_source'].unique()
-    print(f"LABELS: {labels}; OVERTONES: {overtones}")
+    print(f"LABELS: {labels}")
 
     # calculate C for Sauerbrey mass formula if user opts to use calibration vals
     C = -17.7 # default theoretical value
@@ -914,6 +935,8 @@ def sauerbrey(use_theoretical_vals):
     print(f"C: {C}")
 
     for label in labels:
+        label_ovs = df.loc[df['range_name'] == label, 'overtone'].unique() # overtones selected for this range
+        overtones = np.asarray([get_num_from_string(ov) for ov in label_ovs]) # get just the number from overtone labels
         mu_Df, delta_mu_Df, mu_Df_fit = sauerbrey_fit(df, overtones, label, C, fig_format, dpi)
         mu_Dm, delta_mu_Dm = sauerbrey_avgs(mu_Df, delta_mu_Df, C, overtones, label, fig_format, dpi)
 
@@ -942,16 +965,17 @@ def avgs_analysis():
     print("Analyzing average change in frequency and dissipation...")
 
     # grabbing df from csv
-    rf_df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv")
+    rf_df = read_saved_ranges("selected_ranges/clean_all_stats_rf.csv")
     rf_df = remove_unselected_rows(rf_df) # remove freq rows with 0 (unselected rows)
-    dis_df = pd.read_csv("selected_ranges/clean_all_stats_dis.csv")
+    rf_df = drop_unnamed_ranges(rf_df) # ranges saved without a confirmed name
+    dis_df = read_saved_ranges("selected_ranges/clean_all_stats_dis.csv")
     dis_df = remove_unselected_rows(dis_df) # remove dis rows with 0 (unselected rows)
     labels = rf_df['range_name'].unique()
-    overtones = rf_df['overtone'].unique() # overtone number (x)
-    overtones = np.asarray([get_num_from_string(ov) for ov in overtones]) # get just the number from overtone labels
-    print(f"LABELS: {labels}; OVERTONES: {overtones}")
+    print(f"LABELS: {labels}")
 
     for label in labels:
+        label_ovs = rf_df.loc[rf_df['range_name'] == label, 'overtone'].unique() # overtones selected for this range
+        overtones = np.asarray([get_num_from_string(ov) for ov in label_ovs]) # get just the number from overtone labels
         # grabbing data from df
         rf_df_range = rf_df.loc[rf_df['range_name'] == label]
         dis_df_range = dis_df.loc[dis_df['range_name'] == label]

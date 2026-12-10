@@ -23,7 +23,7 @@ from src.analyze import analyze_data, ordinal, get_interactive_baseline_preview_
 from src.format_file import format_raw_data
 from src.modeling import thin_film_liquid_analysis, thin_film_air_analysis, sauerbrey, avgs_analysis, gordon_kanazawa, crystal_thickness
 from src.interactive_baseline_graph import display_interactive_plot
-from src.frozen_workdir import setup_frozen_workdir
+from src.frozen_workdir import setup_frozen_workdir, STATS_FILE_HEADERS
 from src.ui_text import ui_text
 
 import matplotlib.pyplot as plt
@@ -1078,36 +1078,41 @@ class ModelingWindow(tk.Frame):
             sauerbrey(input.will_use_theoretical_vals)
             self.show_path_box("Sauerbrey")
         except Exception as exc:
-            Exceptions.error_popup("Unknown error ocurred\n\n")
-            print(exc)
+            msg = f"An error occurred: {type(exc).__name__}: {exc}"
+            Exceptions.error_popup(msg + "\n\n")
+            print(msg)
     def call_averages(self):
         try:
             avgs_analysis()
             self.show_path_box("Averages")
         except Exception as exc:
-            Exceptions.error_popup("Unknown error ocurred\n\n")
-            print(exc)
+            msg = f"An error occurred: {type(exc).__name__}: {exc}"
+            Exceptions.error_popup(msg + "\n\n")
+            print(msg)
     def call_tf_liquid(self):
         try:
             thin_film_liquid_analysis(input.which_plot['clean'], input.will_use_theoretical_vals, input.latex_installed)
             self.show_path_box("Thin film in liquid")
         except Exception as exc:
-            Exceptions.error_popup("Unknown error ocurred\n\n")
-            print(exc)
+            msg = f"An error occurred: {type(exc).__name__}: {exc}"
+            Exceptions.error_popup(msg + "\n\n")
+            print(msg)
     def call_tf_air(self):
         try:
             thin_film_air_analysis(input.which_plot['clean'], input.will_use_theoretical_vals, input.latex_installed)
             self.show_path_box("Thin film in air")
         except Exception as exc:
-            Exceptions.error_popup("Unknown error ocurred\n\n")
-            print(exc)
+            msg = f"An error occurred: {type(exc).__name__}: {exc}"
+            Exceptions.error_popup(msg + "\n\n")
+            print(msg)
     def call_crystal_thickness(self):
         try:
             crystal_thickness(input.which_plot['raw'], input.will_use_theoretical_vals)
             self.show_path_box("Crystal thickness")
         except Exception as exc:
-            Exceptions.error_popup("Unknown error ocurred\n\n")
-            print(exc)
+            msg = f"An error occurred: {type(exc).__name__}: {exc}"
+            Exceptions.error_popup(msg + "\n\n")
+            print(msg)
 class PlotOptsWindow():
     """window for handling all of the plot customization options
     """    
@@ -1890,7 +1895,11 @@ class Col4(tk.Frame):
             input.interactive_plot_overtone['raw'] = 0
 
         global INPUT_ALTERED_FLAG
-        analyze_data(input)
+        try:
+            analyze_data(input)
+        except Exceptions.AnalysisAbortedException:
+            plt.close('all') # figures made before the abort
+            return # the user already saw why in a popup, so no plots box
 
         self.show_path_box()
         
@@ -1899,18 +1908,12 @@ class Col4(tk.Frame):
 
     def clear_range_data(self):
         set_input_altered_flag(True)
-        rf_clean_stats = open("selected_ranges/clean_all_stats_rf.csv", 'w')
-        dis_clean_stats = open("selected_ranges/clean_all_stats_dis.csv", 'w')
-        rf_raw_stats = open("selected_ranges/raw_all_stats_rf.csv", 'w')
-        dis_raw_stats = open("selected_ranges/raw_all_stats_dis.csv", 'w')
-        sauerbray_stats = open("selected_ranges/Sauerbrey_stats.csv", 'w')
-        sauerbrey_ranges = open("selected_ranges/Sauerbrey_ranges.csv", 'w')
-        tfa = open("selected_ranges/thin_film_air_output.csv", 'w')
-        tfl = open("selected_ranges/thin_film_liquid_output.csv", 'w')
-        files = [rf_clean_stats, dis_clean_stats, rf_raw_stats, dis_raw_stats, sauerbray_stats, sauerbrey_ranges, tfa, tfl]
-        for file in files:
-            file.write('')
-            file.close()
+        # back to header-only files, the same state as a fresh install
+        cleared = ['clean_all_stats_rf.csv', 'clean_all_stats_dis.csv', 'raw_all_stats_rf.csv', 'raw_all_stats_dis.csv',
+                   'Sauerbrey_stats.csv', 'Sauerbrey_ranges.csv', 'thin_film_air_output.csv', 'thin_film_liquid_output.csv']
+        for fn in cleared:
+            with open(f"selected_ranges/{fn}", 'w') as file:
+                file.write(STATS_FILE_HEADERS[fn] + '\n')
 
 
 def run_smoke_test(app):

@@ -70,7 +70,7 @@ app = BUNDLE(
     info_plist={
         'CFBundleName': 'pyQCM',
         'CFBundleDisplayName': 'pyQCM',
-        'CFBundleShortVersionString': '1.4.0',
+        'CFBundleShortVersionString': '1.5.0',
         'NSHighResolutionCapable': 'True',
     },
 )

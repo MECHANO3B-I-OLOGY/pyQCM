@@ -17,11 +17,13 @@ class ShapeMismatchException(Exception):
     def __str__(self):
         if self.msg:
             msg = f"SHAPE MISMATCH ERROR CAUGHT: {self.msg}\nDimensions must be equal, found {self.shapes[0]} and {self.shapes[1]}"
-            error_popup(msg)
             return msg
         else:
             return "SHAPE MISMATCH ERROR CAUGHT"
-        
+
+class AnalysisAbortedException(Exception):
+    """raised after the user was already told why, so the caller stops without a second popup"""
+
 class MissingPlotCustomizationException(Exception):
     def __init__(self, opt, msg):
         self.missing_option = opt if opt else ''

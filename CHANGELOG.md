@@ -1,5 +1,21 @@
 ### CHANGE LOG
 
+#### b.1.5.0
+- this release also ships every fix listed under "Colossal Refactor and Bug Fixing" below, since the refactor branch was merged in for it
+- fixed Sauerbrey and averages failing with "Unknown error ocurred" when the saved ranges were made with different overtone selections
+    - each saved range now uses its own overtones
+    - a range dragged before pressing Confirm range is no longer saved, and old rows without a range name are skipped
+    - since b.1.4.0 the apps keep saved ranges between launches, so one mismatched range broke every later run until Clear saved range data
+- selecting an overtone with no data (an empty column in the file) stops the analysis after its warning instead of crashing
+- modeling with no saved ranges says so and asks you to confirm a range first
+- Clear saved range data leaves header-only files instead of empty ones
+- modeling error popups show the error type and message instead of "Unknown error ocurred", and shape mismatch errors show one popup instead of two
+- removed saved-range rows from an old experiment that were tracked in selected_ranges/, and stopped tracking those files
+    - running from source creates them with headers, like the apps do
+- fresh installs seed crystal_thickness_output.csv with its crystal_thickness(mm) column
+- added tests for mixed saved ranges and for an empty overtone, on synthetic data
+- the tests job logs the runner CPU and BLAS kernel, to chase an exact-match test that fails on some Windows runners
+
 #### Colossal Refactor and Bug Fixing
 - started refactoring main.py and src/ into a package, with every change in output numbers checked against saved reference outputs
 - added reproducibility tests in tests/
