@@ -1,0 +1,40 @@
+{
+ "axes": [
+  {
+   "collections": [],
+   "containers": [],
+   "counts": {
+    "collections": 0,
+    "containers": 0,
+    "images": 0,
+    "lines": 1,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": null,
+   "lines": [
+    {
+     "color": "#1f77b4ff",
+     "label": "_child0",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#1f77b4ff",
+     "markerfacecolor": "#1f77b4ff",
+     "markersize": 1.0
+    }
+   ],
+   "texts": [],
+   "title": "QCM-D Temperature vs Time",
+   "xlabel": "Time, $\\it{t}$ (min)",
+   "xscale": "linear",
+   "ylabel": "Temperature, $\\it{t}$ \u00b0C",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "savefig": {
+  "dpi": 200.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

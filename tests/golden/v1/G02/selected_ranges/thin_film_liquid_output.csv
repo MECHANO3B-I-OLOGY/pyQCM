@@ -1,0 +1,15 @@
+n*Df,bandwidth_shift,bandwidth_shift_FIT,range_name,data_source
+-1.33378375E+01,1.88403205E+00,4.06397804E+00,mid,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-1.20408159E+02,6.20664673E+00,6.36453391E+00,mid,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-3.24700498E+02,1.15336564E+01,1.07540410E+01,mid,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-6.45684674E+02,1.88681042E+01,1.76508357E+01,mid,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-1.07287152E+03,2.74747011E+01,2.68295436E+01,mid,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-1.63977307E+03,4.04217101E+01,3.90102176E+01,mid,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-2.33008303E+03,5.21267936E+01,5.38424942E+01,mid,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-1.29420468E+01,-1.66189429E-02,1.09499462E+00,late,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-1.23390020E+02,3.11001802E+00,3.25041217E+00,late,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-3.34414452E+02,7.67360369E+00,7.36860241E+00,late,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-6.69434209E+02,1.46742960E+01,1.39065899E+01,late,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-1.10937175E+03,2.22383916E+01,2.24920721E+01,late,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-1.69676074E+03,3.59228657E+01,3.39551031E+01,late,raw_data/Formatted-QSM-I-BSA_1mgpml.csv
+-2.37272303E+03,4.56118804E+01,4.71466623E+01,late,raw_data/Formatted-QSM-I-BSA_1mgpml.csv

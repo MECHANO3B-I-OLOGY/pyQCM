@@ -1,0 +1,76 @@
+{
+ "axes": [
+  {
+   "collections": [
+    {
+     "edgecolors": [
+      "#000000ff"
+     ],
+     "type": "LineCollection"
+    },
+    {
+     "edgecolors": [
+      "#000000ff"
+     ],
+     "type": "LineCollection"
+    }
+   ],
+   "containers": [
+    "ErrorbarContainer"
+   ],
+   "counts": {
+    "collections": 2,
+    "containers": 1,
+    "images": 0,
+    "lines": 3,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "Linear fit:\ny = -0.0088x + 6.9512\nR\u00b2 = 0.9497",
+    "Shear dependent compliance (assuming water): 0.3 ($\\frac{1}{MPa}$)"
+   ],
+   "lines": [
+    {
+     "color": "#000000ff",
+     "label": "_child0",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#000000ff",
+     "markerfacecolor": "#000000ff",
+     "markersize": 4.0
+    },
+    {
+     "color": "#000000ff",
+     "label": "_nolegend_",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#000000ff",
+     "markerfacecolor": "#000000ff",
+     "markersize": 6.0
+    },
+    {
+     "color": "#ff0000ff",
+     "label": "Linear fit:\ny = -0.0088x + 6.9512\nR\u00b2 = 0.9497",
+     "linestyle": "-",
+     "marker": "None",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#ff0000ff",
+     "markersize": 6.0
+    }
+   ],
+   "texts": [],
+   "title": "Thin Film in Liquid $\\frac{\\mathit{\\Delta}\\mathit{\\Gamma}}{\\mathit{-\\Delta}f} \\approx J^{\\prime}_{f}\\omega\\eta_{bulk}$  for range: late",
+   "xlabel": "Overtone $\\cdot$ Change in frequency, $\\mathit{n\\cdot\\Delta}$$\\mathit{f}$$_n$ (Hz)",
+   "xscale": "linear",
+   "ylabel": "Bandwidth shift, $\\mathit{\\Delta\\Gamma}$$_n$",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "savefig": {
+  "dpi": 200.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

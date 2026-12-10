@@ -107,8 +107,6 @@ QUANTITY_RULES: list[tuple[str, str]] = [
     ('*/qcmd-plots/modeling/thin_film_liquid_*:a0.x', 'freq'),
     ('*/qcmd-plots/modeling/*:a0.x', 'other'),
     ('*/qcmd-plots/modeling/Avg_Df_range_*:a0.y', 'freq'),
-    # G06 stats dis stay in the qsense 1e-6 units, see the stats rules below
-    ('G06/qcmd-plots/modeling/Avg_Dd_range_*:a0.y', 'dis_plot'),
     ('*/qcmd-plots/modeling/Avg_Dd_range_*:a0.y', 'dis_abs'),
     ('*/qcmd-plots/modeling/Sauerbrey_fit_range_*:a0.y', 'freq'),
     ('*/qcmd-plots/modeling/thin_film_air_FREQ_*:a0.y', 'freq'),
@@ -134,9 +132,7 @@ QUANTITY_RULES: list[tuple[str, str]] = [
     ('*/qcmd-plots/temp_vs_time_plot.*:a0.y', 'other'),
     # CSV columns
     ('*.csv:*Time*', 'time'),
-    # qsense theo mode keeps the device's 1e-6 delta units, qsd blocks store D in 1e-6 units
-    ('G06/raw_data/*.csv:*dis*', 'dis_plot'),
-    ('*/raw_data/*_QSD.csv:*dis*', 'dis_plot'),
+    # every formatter writes absolute D, qsense theo and qsd inputs included
     ('*/raw_data/*.csv:*freq*', 'freq'),
     ('*/raw_data/*.csv:*dis*', 'dis_abs'),
     ('*/raw_data/*.csv:Temp', 'other'),
@@ -151,10 +147,6 @@ QUANTITY_RULES: list[tuple[str, str]] = [
     ('*/selected_ranges/*_all_stats_*.csv:x_lower', 'time'),
     ('*/selected_ranges/*_all_stats_*.csv:x_upper', 'time'),
     ('*/selected_ranges/*_all_stats_rf.csv:Dfreq_*', 'freq'),
-    # inputs already in 1e-6 units (qsense theo, a qsd-formatted CSV read as not qsd) get the 1e6
-    # scaling and the 1e6 division, so their dis stats stay in 1e-6 units
-    ('G06/selected_ranges/*_all_stats_dis.csv:Ddis_*', 'dis_plot'),
-    ('G09/selected_ranges/*_all_stats_dis.csv:Ddis_*', 'dis_plot'),
     ('*/selected_ranges/*_all_stats_dis.csv:Ddis_*', 'dis_abs'),
     ('*/selected_ranges/crystal_thickness_output.csv:overtone', 'other'),
     ('*/selected_ranges/crystal_thickness_output.csv:offset_vals', 'freq'),
@@ -177,6 +169,44 @@ QUANTITY_RULES: list[tuple[str, str]] = [
     ('*/selected_ranges/thin_film_air_output.csv:delta_gamma_norm', 'freq'),
     ('*/selected_ranges/thin_film_liquid_output.csv:bandwidth_shift', 'freq'),
 ]
+
+_G06_RAW = 'G06/raw_data/Formatted-BSA.1mgml-1.280723-unprotected.csv'
+_G08_QSD = 'G08/raw_data/Formatted-BSA.1mgml-1.280723_QSD.csv'
+_OVERTONES = ('fundamental', '3rd', '5th', '7th', '9th', '11th', '13th')
+_DIS_STATS = ('Ddis_average', 'Ddis_std_dev', 'Ddis_median')
+
+_G06_DEVS = ('DEV-14',)
+# the dis units change plus the row count or time-zero shift of the same runs
+_G08_G09_DEVS = ('DEV-05', 'DEV-18')
+
+# (ref version, new version) -> (exact key, ref quantity, new quantity, DEV IDs) for keys whose
+# units changed on purpose. only diff_versions reads it, each side is checked in its own units
+UNIT_CHANGES: dict[tuple[str, str], list[tuple[str, str, str, tuple[str, ...]]]] = {
+    ('v0', 'v1'): [
+        *[
+            (f'G06/qcmd-plots/modeling/Avg_Dd_range_{r}.png:{a}', 'dis_plot', 'dis_abs', _G06_DEVS)
+            for r in ('mid', 'late')
+            for a in ('a0.c0.segs', 'a0.l0.y', 'a0.l1.y')
+        ],
+        *[(f'{_G06_RAW}:{n}_dis', 'dis_plot', 'dis_abs', _G06_DEVS) for n in _OVERTONES],
+        *[
+            (f'G06/selected_ranges/clean_all_stats_dis.csv:{c}', 'dis_plot', 'dis_abs', _G06_DEVS)
+            for c in _DIS_STATS
+        ],
+        *[(f'{_G08_QSD}:{n}_dis', 'dis_plot', 'dis_abs', _G08_G09_DEVS) for n in _OVERTONES],
+        *[
+            (
+                f'G09/selected_ranges/clean_all_stats_dis.csv:{c}',
+                'dis_plot',
+                'dis_abs',
+                _G08_G09_DEVS,
+            )
+            for c in _DIS_STATS
+        ],
+    ],
+}
+# diff statuses a unit change may carry. nan, shape, or dtype on a listed key stays visible
+_UNIT_STATUSES = ('changed',)
 
 # CSV columns written at a fixed printed precision (%.8E model outputs, stats x bounds). a cell
 # there also passes within 1 unit of its golden last printed digit
@@ -221,7 +251,9 @@ class DiffRow:
     scenario: str
     relpath: str
     key: str | None  # array name, CSV column, meta/<path>, header, rows, text, events, or None
-    status: str  # changed, nan, shape, dtype, header, text, meta, events, kind, added, removed
+    status: (
+        str  # changed, units, nan, shape, dtype, header, text, meta, events, kind, added, removed
+    )
     cells_changed: int = 0
     cells_total: int = 0
     max_abs: float = 0.0
@@ -498,7 +530,7 @@ def compare_run(
 
     exact = exact_mode(golden.manifest)
     run_dir = Path(run_dir)
-    want, rows, arrays, counts = _compare_scenario(golden, run_dir, scenario, stages, exact)
+    want, rows, arrays, counts = _compare_scenario(golden, run_dir, scenario, stages, exact, {})
 
     every = _artifacts(golden, scenario).keys() | _artifacts(run_dir, scenario).keys()
     in_scope = {f'{scenario}/{r}' for r in every if stage_of(r) in stages}
@@ -566,16 +598,47 @@ def diff_versions(ref: Golden | Path, new: Golden | Path) -> list[DiffRow]:
 
     Returns:
         One row per changed key or added or removed artifact, numeric rows tagged with quantity
-        and with printed set for printed-precision columns.
+        and with printed set for printed-precision columns. A UNIT_CHANGES key of this version
+        pair gets status units and its DEV ID in waiver.
 
     Raises:
-        ValueError: if a numeric key has no quantity rule or its ref magnitude is out of range.
+        ValueError: if a numeric key has no quantity rule, its ref magnitude is out of range, or
+            a UNIT_CHANGES entry of this version pair matches no changed key.
     """
+    units = _unit_changes(ref, new)
     rows = []
     for scenario in sorted(set(_scenarios(ref)) | set(_scenarios(new))):
-        _, scn_rows, _, _ = _compare_scenario(ref, new, scenario, set(STAGES), exact=True)
+        _, scn_rows, _, _ = _compare_scenario(ref, new, scenario, set(STAGES), True, units)
         rows += scn_rows
+
+    for row in rows:
+        if row.anchor in units and row.status in _UNIT_STATUSES:
+            row.status = 'units'
+            row.waiver = units[row.anchor][2]
+    hit = {r.anchor for r in rows if r.status == 'units'}
+    missing = sorted(units.keys() - hit)
+    if missing:
+        raise ValueError(f'UNIT_CHANGES entries match no changed key in the diff: {missing}')
     return rows
+
+
+def _unit_changes(ref: Golden | Path, new: Golden | Path) -> dict[str, tuple[str, str, str]]:
+    """key -> (ref quantity, new quantity, comma-joined DEV IDs) for a diff of two golden versions.
+
+    Limit keys are refused, since limits skip the magnitude check both sides need.
+    """
+    if not (isinstance(ref, Golden) and isinstance(new, Golden)):
+        return {}
+    out = {}
+    for key, old_q, new_q, devs in UNIT_CHANGES.get((ref.version, new.version), []):
+        if key in out:
+            raise ValueError(f'UNIT_CHANGES lists {key!r} twice for {ref.version} to {new.version}')
+        if key.endswith('lim'):
+            raise ValueError(f'UNIT_CHANGES key {key!r} is an axis limit, which is never checked')
+        if not devs:
+            raise ValueError(f'UNIT_CHANGES key {key!r} cites no DEV ID, got {devs!r}')
+        out[key] = (old_q, new_q, ','.join(devs))
+    return out
 
 
 def write_diff_report(rows: list[DiffRow], path: Path) -> None:
@@ -734,8 +797,12 @@ def _compare_scenario(
     scenario: str,
     stages: set[str],
     exact: bool,
+    units: dict[str, tuple[str, str, str]],
 ) -> tuple[dict[str, str], list[DiffRow], int, dict[str, int]]:
-    """Expected artifacts, diff rows, arrays compared, and artifacts compared per stage."""
+    """Expected artifacts, diff rows, arrays compared, and artifacts compared per stage.
+
+    units maps a key to (ref quantity, new quantity, DEV ID), see _unit_changes.
+    """
     want = {r: k for r, k in _artifacts(ref_src, scenario).items() if stage_of(r) in stages}
     got = {r: k for r, k in _artifacts(new_src, scenario).items() if stage_of(r) in stages}
     rows = [DiffRow(scenario, r, None, 'removed') for r in sorted(want.keys() - got.keys())]
@@ -750,7 +817,7 @@ def _compare_scenario(
         ref_base = _base(ref_src, scenario, relpath)
         new_base = _base(new_src, scenario, relpath)
         art_rows, n_arrays = _compare_artifact(
-            scenario, relpath, want[relpath], ref_base, new_base, stages, exact
+            scenario, relpath, want[relpath], ref_base, new_base, stages, exact, units
         )
         rows += art_rows
         arrays += n_arrays
@@ -766,12 +833,13 @@ def _compare_artifact(
     new_base: Path,
     stages: set[str],
     exact: bool,
+    units: dict[str, tuple[str, str, str]],
 ) -> tuple[list[DiffRow], int]:
     """Diff rows of one artifact both sides have, plus the number of arrays compared."""
     if kind == 'csv':
         ref_text = _read_text(_csv_path(ref_base))
         new_text = _read_text(_csv_path(new_base))
-        return _compare_csv(scenario, relpath, ref_text, new_text, exact), 0
+        return _compare_csv(scenario, relpath, ref_text, new_text, exact, units), 0
     if kind == 'events':
         ref_ev = json.loads(_read_text(ref_base))
         new_ev = json.loads(_read_text(new_base))
@@ -788,7 +856,9 @@ def _compare_artifact(
 
     common = sorted(ref_arrays.keys() & new_arrays.keys())
     for name in common:
-        row = _compare_array(scenario, relpath, name, ref_arrays[name], new_arrays[name], exact)
+        row = _compare_array(
+            scenario, relpath, name, ref_arrays[name], new_arrays[name], exact, units
+        )
         if row is not None:
             rows.append(row)
 
@@ -805,6 +875,7 @@ def _compare_array(
     ref: np.ndarray,
     new: np.ndarray,
     exact: bool,
+    units: dict[str, tuple[str, str, str]],
 ) -> DiffRow | None:
     """Diff row of one figure array, or None when it matches."""
     row = DiffRow(scenario, relpath, name, 'changed', cells_total=int(ref.size))
@@ -813,7 +884,12 @@ def _compare_array(
         # looked up in exact mode too, so an unmapped key or a unit drift raises in pinned runs
         row.quantity, tol, qs = _array_rule(scenario, relpath, name)
         if not name.endswith('lim'):
-            _check_array_magnitude(f'{scenario}/{relpath}:{name}', ref, qs)
+            key = f'{scenario}/{relpath}:{name}'
+            change = units.get(key)
+            listed = change is not None
+            _check_array_magnitude(key, ref, _ref_quantities(key, qs, change), listed)
+            if listed:
+                _check_array_magnitude(f'{key} (new)', new, qs, listed)
     if ref.shape != new.shape:
         row.status = 'shape'
         return row
@@ -892,14 +968,44 @@ def _quantity(key: str) -> str:
     raise ValueError(f'no QUANTITY_RULES glob matches {key!r}')
 
 
-def _check_array_magnitude(key: str, a: np.ndarray, qs: tuple[str, ...]) -> None:
-    """Magnitude check of a golden array, per column when it holds x then y."""
+def _check_array_magnitude(key: str, a: np.ndarray, qs: tuple[str, ...], listed: bool) -> None:
+    """Magnitude check of an array, per column when it holds x then y.
+
+    listed is a UNIT_CHANGES key, where empty or zero-median data raises instead of passing.
+    """
+    check = _check_listed_magnitude if listed else _check_magnitude
     if len(qs) == 1:
-        _check_magnitude(key, qs[0], a)
+        check(key, qs[0], a)
         return
     cols = a.reshape(-1, len(qs))  # (m, 2)
     for j, q in enumerate(qs):
-        _check_magnitude(f'{key}[:, {j}]', q, cols[:, j])
+        check(f'{key}[:, {j}]', q, cols[:, j])
+
+
+def _ref_quantities(
+    key: str, qs: tuple[str, ...], change: tuple[str, str, str] | None
+) -> tuple[str, ...]:
+    """Ref-side quantities of a key, the listed old quantity in place of the new one."""
+    if change is None:
+        return qs
+    old_q, new_q, _ = change
+    if new_q not in qs:
+        raise ValueError(f'UNIT_CHANGES gives {key!r} new quantity {new_q!r}, the rules give {qs}')
+    return tuple(old_q if q == new_q else q for q in qs)
+
+
+def _check_listed_magnitude(key: str, q: str, values: np.ndarray) -> None:
+    """Magnitude check of a unit-change column that has to run, so empty or zero median raises."""
+    v = np.abs(values[np.isfinite(values)])  # (k,)
+    if not v.size or np.median(v) == 0:
+        raise ValueError(f'UNIT_CHANGES column {key} has no nonzero values to check, got {v.size}')
+    _check_magnitude(key, q, values)
+
+
+def _column_floats(rows: list[list[str]], j: int) -> np.ndarray:
+    """Cells of CSV column j below the header that parse as float."""
+    nums = [_to_float(_cell(r, j)) for r in rows[1:]]
+    return np.array([x for x in nums if x is not None], np.float64)  # (k,)
 
 
 def _check_magnitude(key: str, q: str, values: np.ndarray) -> None:
@@ -974,29 +1080,50 @@ def _compare_csv(
     ref_text: str,
     new_text: str,
     exact: bool,
+    units: dict[str, tuple[str, str, str]],
 ) -> list[DiffRow]:
     """Diff rows of one CSV, one per changed column plus any shape rows."""
     ref_rows = list(csv.reader(io.StringIO(ref_text)))
     ref_head = ref_rows[0] if ref_rows else []
     keys = _column_keys(ref_head)
+    new_rows = list(csv.reader(io.StringIO(new_text)))
+    new_head = new_rows[0] if new_rows else []
+    new_keys = _column_keys(new_head)
 
-    # looked up in exact mode too, so an unmapped numeric column or a unit drift raises
+    # looked up in exact mode too, so an unmapped numeric column or a unit drift raises.
+    # runs before every early return, so a header or row-count change never skips it
     rules = {}
+    checked = []  # listed unit-change columns checked on both sides
     for j, key in enumerate(keys):
-        nums = [_to_float(_cell(r, j)) for r in ref_rows[1:]]
-        nums = np.array([x for x in nums if x is not None], np.float64)  # (k,)
-        if nums.size:
-            rules[key] = _column_rule(scenario, relpath, key)
-            _check_magnitude(f'{scenario}/{relpath}:{key}', rules[key][2], nums)
+        full = f'{scenario}/{relpath}:{key}'
+        change = units.get(full)
+        nums = _column_floats(ref_rows, j)  # (k,)
+        if not nums.size and change is None:
+            continue
+        rules[key] = _column_rule(scenario, relpath, key)
+        ref_q = _ref_quantities(full, (rules[key][2],), change)[0]
+        if change is None:
+            _check_magnitude(full, ref_q, nums)
+            continue
+
+        if key not in new_keys:
+            raise ValueError(f'UNIT_CHANGES column {full!r} is missing from the new side')
+        _check_listed_magnitude(f'{full} (ref)', ref_q, nums)
+        new_nums = _column_floats(new_rows, new_keys.index(key))  # (k,)
+        _check_listed_magnitude(f'{full} (new)', rules[key][2], new_nums)
+        checked.append(key)
     if exact and ref_text == new_text:
         return []
 
-    new_rows = list(csv.reader(io.StringIO(new_text)))
-    new_head = new_rows[0] if new_rows else []
     if ref_head != new_head:
         return [DiffRow(scenario, relpath, 'header', 'header')]
     if len(ref_rows) != len(new_rows):
-        return [DiffRow(scenario, relpath, 'rows', 'shape', cells_total=max(len(ref_rows) - 1, 0))]
+        n = max(len(ref_rows) - 1, 0)
+        # listed columns still get a row, diff_versions turns it into a units row
+        listed = [DiffRow(scenario, relpath, k, 'changed', cells_total=n) for k in checked]
+        for row in listed:
+            row.quantity = rules[row.key][0]
+        return [DiffRow(scenario, relpath, 'rows', 'shape', cells_total=n), *listed]
 
     rows = []
     # a row that gains or loses trailing fields never shows in the per-column cells
@@ -1014,8 +1141,8 @@ def _compare_csv(
         if not exact and key in rules:
             atol, rtol = rules[key][1]
             if printed:
-                units = np.array([_printed_unit(s) for s in ref_cells])  # (r,)
-                atol = np.maximum(atol, units)  # (r,)
+                ulp = np.array([_printed_unit(s) for s in ref_cells])  # (r,)
+                atol = np.maximum(atol, ulp)  # (r,)
             tol = (atol, rtol)
         row = _compare_column(scenario, relpath, key, ref_cells, new_cells, tol)
         if row is None:
@@ -1174,7 +1301,7 @@ def _canary(golden: Golden, scenario: str, exact: bool) -> dict[str, str]:
 
         if targets:
             stages = {stage_of(r) for r in targets.values()}
-            _, rows, _, _ = _compare_scenario(golden, run, scenario, stages, exact)
+            _, rows, _, _ = _compare_scenario(golden, run, scenario, stages, exact, {})
             seen = {r.relpath for r in rows if r.status not in ('added', 'removed')}
             for name, relpath in targets.items():
                 caught = relpath in seen

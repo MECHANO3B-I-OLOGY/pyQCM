@@ -166,7 +166,10 @@ def extract_sensor_data(time, freq, dis, overtones):
         df[f"{cur_overtone}_freq"] = freq[i]
         df[f"{cur_overtone}_dis"] = dis[i]
 
-    df = df.loc[(df >= 1e-8).all(axis=1)]
+    # blank invalid cells per column, keep Time and the t=0 row, drop rows with no data at all
+    data_cols = [c for c in df.columns if c != "Time"]
+    df[data_cols] = df[data_cols].where(df[data_cols] >= 1e-8)
+    df = df.loc[df[data_cols].notna().any(axis=1)]
     return df
 
 

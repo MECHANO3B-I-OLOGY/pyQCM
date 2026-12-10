@@ -13,6 +13,7 @@ import src.Exceptions as Exceptions
 from src.analyze import get_plot_preferences, get_num_from_string, prepare_stats_file, range_statistics
 
 PI = np.pi
+V_Q = 3340 # m/s shear wave velocity in quartz, used by Sauerbrey C and the crystal thickness start guess
 
 
 def propogate_bandwidth_err(val, pair):
@@ -57,10 +58,10 @@ def propogate_mean_err(n_means, errs, n_srcs):
     Returns:
         list: list of propagated error values associated with the means
     """    
-    comp = 0
     sigmas = []
     # the new error is the square root of the sum of the squares of the errors and divide it by n_srcs
     for i in range(n_means):
+        comp = 0
         for j in range(n_srcs):
             comp += np.power( ( errs[j][i] ), 2 )
         if n_srcs == 1:
@@ -69,6 +70,17 @@ def propogate_mean_err(n_means, errs, n_srcs):
             sigmas.append(np.sqrt( comp/( n_srcs-1 ) ))
 
     return sigmas
+
+def remove_unselected_rows(df):
+    """drop rows of a stats dataframe where every number is 0 (overtones not selected)
+    a row is kept if any stat column or x_lower or x_upper is non-zero
+    """
+    num_cols = [c for c in df.columns if c.endswith(('_average', '_std_dev', '_median'))] + ['x_lower', 'x_upper']
+    return df[(df[num_cols] != 0).any(axis=1)]
+
+def get_label_source(df, label):
+    """data_source of the rows of one range label, '|'-joined when several files contribute"""
+    return '|'.join(df.loc[df['range_name'] == label, 'data_source'].unique())
 
 def linear(x, m, b):
     """linear equation y = mx + b used for linear regression"""
@@ -334,8 +346,13 @@ def linearly_analyze(x, y, ax, label_prefix='', label_postfix=''):
         slope, y-intercept: results of the linear fit
     """    
     # performing the linear fit 
-    params, cov = curve_fit(linear, x, y)
-    m, b = params
+    x_fit = np.asarray(x, dtype=np.float64)
+    y_fit_in = np.asarray(y, dtype=np.float64)
+    if len(x_fit) < 2:
+        raise ValueError(f"linear fit needs at least 2 points, got {len(x_fit)}")
+    if not (np.all(np.isfinite(x_fit)) and np.all(np.isfinite(y_fit_in))):
+        raise ValueError(f"linear fit needs finite data, got x={x_fit}, y={y_fit_in}")
+    m, b = np.polyfit(x_fit, y_fit_in, 1)
     sign = '-' if b < 0 else '+' 
 
     # calculate linear fit data
@@ -460,12 +477,11 @@ def process_bandwidth_calculations_for_linear_regression(which_plot, sources, rf
     sigma_n_mean_delta_freqs = [sDf * (2*i+1) for i, sDf in enumerate(sigma_mean_delta_freqs)] 
     mean_delta_dis, sigma_mean_delta_dis = avg_and_propogate(label, sources, dis_df, False)  
     
-    # If the dissipation values are > 1, they are likely already scaled by 1e6
-    if np.any(mean_delta_dis > 0.1): 
-        print("WARNING: Dissipation appears pre-scaled. Dividing by 1e6 to normalize.")
-        mean_delta_dis = mean_delta_dis / 1e6
-        sigma_mean_delta_dis = sigma_mean_delta_dis / 1e6
-    
+    # dissipation shifts above 0.1 mean the stats file is pre-scaled by 1e6
+    if np.any(np.abs(mean_delta_dis) > 0.1):
+        largest = mean_delta_dis[np.argmax(np.abs(mean_delta_dis))]
+        raise ValueError(f"Dissipation looks pre-scaled for range '{label}': largest mean dD is {largest}, expected |dD| <= 0.1 (absolute units)")
+
     print(f"*** rf for label: {label}\n\tn*means: {n_mean_delta_freqs}\n\tstddev: {sigma_n_mean_delta_freqs}\n")
     print(f"*** dis for label: {label}:\n\tmeans: {mean_delta_dis}\n\tstddev: {sigma_mean_delta_dis}\n")
 
@@ -475,7 +491,7 @@ def process_bandwidth_calculations_for_linear_regression(which_plot, sources, rf
     
     # due to refactor there is no y error only x, this means no mult error prop needed, the error is just x err times delta_gamma
     #sigma_delta_gamma = propogate_bandwidth_err(delta_gamma, dis_w_err)
-    sigma_delta_gamma = delta_gamma * sigma_mean_delta_dis #this code may need to be changed to sigma_delta_gamma = sigma_mean_delta_dis * (calibration_freq / 2)
+    sigma_delta_gamma = np.array(sigma_mean_delta_dis * calibration_freq / 2)
 
     # remove entries of freqs not being analyzed
     arrs = [delta_gamma, sigma_delta_gamma, np.array(n_mean_delta_freqs), np.array(sigma_n_mean_delta_freqs)]
@@ -539,10 +555,11 @@ def thin_film_liquid_analysis(which_plot, use_theoretical_vals, latex_installed)
         # save calculations to file
         stats_out_fn = 'selected_ranges/thin_film_liquid_output.csv'                
         header = f"n*Df,bandwidth_shift,bandwidth_shift_FIT,range_name,data_source\n"
-        prepare_stats_file(header, label, sources[0], stats_out_fn)
+        label_source = get_label_source(rf_df, label)
+        prepare_stats_file(header, label, label_source, stats_out_fn)
         with open(stats_out_fn, 'a') as stat_file:
             for i in range(len(delta_gamma)):
-                stat_file.write(f"{n_mean_delta_freqs[i]:.8E},{delta_gamma[i]:.8E},{delta_gamma_fit[i]:.8E},{label},{sources[0]}\n")
+                stat_file.write(f"{n_mean_delta_freqs[i]:.8E},{delta_gamma[i]:.8E},{delta_gamma_fit[i]:.8E},{label},{label_source}\n")
 
         # save figure
         format_plot(ax, x_label, y_label, title)
@@ -585,7 +602,7 @@ def thin_film_air_analysis(which_plot, use_theoretical_vals, latex_installed):
     # grab all unique labels from dataset
     labels = rf_df['range_name'].unique()
     sources = rf_df['data_source'].unique()
-    overtones_df = rf_df[(rf_df!= 0).all(1)] # remove rows with 0 (unselected rows)
+    overtones_df = remove_unselected_rows(rf_df) # remove rows with 0 (unselected rows)
     overtones = overtones_df.index.unique()
     overtones = np.asarray([get_num_from_string(ov) for ov in overtones]) # get just the number from overtone labels
     print(f"*** found labels: {labels}\n\t from sources: {sources}\nfor overtones: {overtones}")
@@ -631,16 +648,17 @@ def thin_film_air_analysis(which_plot, use_theoretical_vals, latex_installed):
                                  sigma_delta_freqs_norm, data_label, True)
         
         # take care of all linear fitting analysis    
-        linearly_analyze(sq_overtones, delta_freqs_norm, ax) 
-        delta_freq_norm_fit = linear(sq_overtones, dG_m, dG_b)
+        dF_m, dF_b = linearly_analyze(sq_overtones, delta_freqs_norm, ax)
+        delta_freq_norm_fit = linear(sq_overtones, dF_m, dF_b)
 
         # save calculations to file
         stats_out_fn = 'selected_ranges/thin_film_air_output.csv'                
         header = f"sq_overtones,delta_gamma_norm,delta_gamma_norm_fit,delta_freqs_norm,delta_freq_norm_fit,range_name,data_source\n"
-        prepare_stats_file(header, label, sources[0], stats_out_fn)
+        label_source = get_label_source(rf_df, label)
+        prepare_stats_file(header, label, label_source, stats_out_fn)
         with open(stats_out_fn, 'a') as stat_file:
             for i in range(len(sq_overtones)):
-                stat_file.write(f"{sq_overtones[i]},{delta_gamma_norm[i]:.8E},{delta_gamma_norm_fit[i]:.8E},{delta_gamma_norm[i]:.8E},{delta_freq_norm_fit[i]:.8E},{label},{sources[0]}\n")
+                stat_file.write(f"{sq_overtones[i]},{delta_gamma_norm[i]:.8E},{delta_gamma_norm_fit[i]:.8E},{delta_freqs_norm[i]:.8E},{delta_freq_norm_fit[i]:.8E},{label},{label_source}\n")
 
         # save figure
         format_plot(ax, x_label, y_label, title)
@@ -680,12 +698,11 @@ def gordon_kanazawa(user_input):
 
     # grab data from file
     stats_df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv")
-    stats_df = stats_df[(stats_df!= 0).all(1)] # remove freq rows with 0 (unselected rows)
+    stats_df = remove_unselected_rows(stats_df) # remove freq rows with 0 (unselected rows)
     labels = stats_df['range_name'].unique()
     print(labels)
     overtone_labels = stats_df['overtone'].unique() # overtone number (x)
     overtones = np.asarray([get_num_from_string(ov) for ov in overtone_labels]) # get just the number from overtone labels
-    source = stats_df['data_source'].unique()[0]
 
     for label in labels:
         stats_df_range = stats_df.loc[stats_df['range_name'] == label]
@@ -694,10 +711,11 @@ def gordon_kanazawa(user_input):
         sigma_mu_Df_n = stats_df_range['Dfreq_std_dev'].values
         kinematic_viscosity = gk_eqn(mu_Df_n, f0)
         print(f"** Kinematic Viscocity for {label}: {kinematic_viscosity}")
-        prepare_stats_file(header, label, source, stats_out_fn)
+        label_source = get_label_source(stats_df, label)
+        prepare_stats_file(header, label, label_source, stats_out_fn)
         with open(stats_out_fn, 'a') as stat_file:
             for i in range(len(kinematic_viscosity)):
-                stat_file.write(f"{overtones[i]},{mu_Df[i]},{mu_Df_n[i]},{kinematic_viscosity[i]},{label},{source}\n")
+                stat_file.write(f"{overtones[i]},{mu_Df[i]},{mu_Df_n[i]},{kinematic_viscosity[i]},{label},{label_source}\n")
 
     print("Gordon-Kanazawa Analysis Complete")
 
@@ -713,10 +731,16 @@ def crystal_thickness(which_plot, will_use_theoretical_vals):
         )): rely on a tuple passed in of all necessary variables, since tkinter buttons can only pass 1 argument to function
 
     """      
+    if will_use_theoretical_vals: # theoretical offsets are the model's own input, so the fit would be circular
+        msg = "Crystal thickness needs measured offsets.\n\nPlease select experimental offset values rather than theoretical."
+        print(msg)
+        Exceptions.warning_popup(msg)
+        return
+
     plot_customs = get_plot_preferences()
     fig_format = plot_customs['fig_format']
     dpi = plot_customs['fig_dpi']
-    
+
     overtones = get_overtones_selected(which_plot) # get overtones
     overtones = [get_num_from_string(n[0]) for n in overtones]
     print(get_calibration_values(which_plot, will_use_theoretical_vals),'\n', get_calibration_values(which_plot, will_use_theoretical_vals)[0])
@@ -732,7 +756,8 @@ def crystal_thickness(which_plot, will_use_theoretical_vals):
 
     # performing the for crystal thickness equation fit 
     print(overtones, offset_vals)
-    params, cov = curve_fit(crystal_thickness_eqn, overtones, offset_vals)
+    f1 = offset_vals[0] / overtones[0] # fundamental estimate from the first offset
+    params, cov = curve_fit(crystal_thickness_eqn, overtones, offset_vals, p0=[V_Q / (2 * f1)])
     h_q = params[0]
 
     # calculate fit data
@@ -825,7 +850,7 @@ def sauerbrey_fit(df, overtones, label, C, fig_format, dpi):
     # grabbing data from df
     df_range = df.loc[df['range_name'] == label]
     # method 1 of Sauerbrey mass (linear fit slope * C)
-    mu_Df = df_range['Dfreq_average'].values.astype(np.float32) # average change in frequency (y)
+    mu_Df = df_range['Dfreq_average'].values # average change in frequency (y)
     delta_mu_Df = df_range['Dfreq_std_dev'].values # std dev of y
     print('***',mu_Df,delta_mu_Df)
 
@@ -868,7 +893,7 @@ def sauerbrey(use_theoretical_vals):
 
     # grabbing df from csv
     df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv")
-    df = df[(df!= 0).all(1)] # remove freq rows with 0 (unselected rows)
+    df = remove_unselected_rows(df) # remove freq rows with 0 (unselected rows)
     labels = df['range_name'].unique()
     overtones = df['overtone'].unique() # overtone number (x)
     overtones = np.asarray([get_num_from_string(ov) for ov in overtones]) # get just the number from overtone labels
@@ -882,7 +907,7 @@ def sauerbrey(use_theoretical_vals):
         f0 = calibration_df.loc[0]['fundamental_freq']
         print(f"f0: {f0}")
 
-        quarts_wave_velocity = 3340
+        quarts_wave_velocity = V_Q
         quartz_density = 2650
         C = -1 * ( quarts_wave_velocity * quartz_density ) / ( 2 * ( f0 ** 2 )  )
         C *= 1e8 # unit conversion
@@ -895,10 +920,12 @@ def sauerbrey(use_theoretical_vals):
         # save calculations to file
         stats_out_fn = 'selected_ranges/sauerbrey_output.csv'                
         header = f"overtone,avg_Df,avg_Df_err,avg_Df_FIT,avg_Dm,avg_Dm_err,C,range_name,data_source\n"
-        prepare_stats_file(header, label, sources[0], stats_out_fn)
+        row_sources = df.loc[df['range_name'] == label, 'data_source'].values # one source per range row
+        for src in pd.unique(row_sources): # prepare_stats_file clears old rows per (label, source)
+            prepare_stats_file(header, label, src, stats_out_fn)
         with open(stats_out_fn, 'a') as stat_file:
             for i in range(len(mu_Df)):
-                stat_file.write(f"{overtones[i]},{mu_Df[i]:.8E},{delta_mu_Df[i]:.8E},{mu_Df_fit[i]:.8E},{mu_Dm[i]:.8E},{delta_mu_Dm[i]:.8E},{C:.8E},{label},{sources[0]}\n")
+                stat_file.write(f"{overtones[i]},{mu_Df[i]:.8E},{delta_mu_Df[i]:.8E},{mu_Df_fit[i]:.8E},{mu_Dm[i]:.8E},{delta_mu_Dm[i]:.8E},{C:.8E},{label},{row_sources[i]}\n")
         
     print("Sauerbrey analysis complete")
     plt.rc('text', usetex=False)
@@ -916,9 +943,9 @@ def avgs_analysis():
 
     # grabbing df from csv
     rf_df = pd.read_csv("selected_ranges/clean_all_stats_rf.csv")
-    rf_df = rf_df[(rf_df!= 0).all(1)] # remove freq rows with 0 (unselected rows)
+    rf_df = remove_unselected_rows(rf_df) # remove freq rows with 0 (unselected rows)
     dis_df = pd.read_csv("selected_ranges/clean_all_stats_dis.csv")
-    dis_df = dis_df[(dis_df!= 0).all(1)] # remove dis rows with 0 (unselected rows)
+    dis_df = remove_unselected_rows(dis_df) # remove dis rows with 0 (unselected rows)
     labels = rf_df['range_name'].unique()
     overtones = rf_df['overtone'].unique() # overtone number (x)
     overtones = np.asarray([get_num_from_string(ov) for ov in overtones]) # get just the number from overtone labels

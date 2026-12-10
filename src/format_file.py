@@ -268,7 +268,7 @@ def build_formatted_df(src_type, data_file, will_use_theoretical_vals):
     file_name = os.path.basename(file_name)
 
     # check if file has already been formatted previously
-    if data_file.__contains__("Formatted"):
+    if 'Formatted' in os.path.basename(data_file):
         print(f"{file_name} has been formatted previously, using previously formatted file...")
         return open_df_from_file(data_file)
 
@@ -286,12 +286,12 @@ def build_formatted_df(src_type, data_file, will_use_theoretical_vals):
             formatted_df = format_QCMi(data_df)
         elif src_type == 'Qsense' and ext == '.qsd':
             calibration_df = open_df_from_file("offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv")
-            formatted_df = data_df
+            formatted_df = dissipation_magnitude_adjustment(data_df)
         elif src_type == 'Qsense' or src_type == 'AWSensors':
             if not will_use_theoretical_vals:
                 calibration_df = open_df_from_file("offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv")
             else:
-                calibration_df = pd.DataFrame()
+                calibration_df = open_df_from_file("offset_data/theoretical_frequencies.csv")
             formatted_df = format_Qsense(data_df, calibration_df) if src_type == 'Qsense' else format_AWSensors(data_df, calibration_df)
         else:
             print("invalid option selected")
@@ -344,7 +344,7 @@ def format_raw_data(src_type, data_file, will_use_theoretical_vals):
     file_name, ext = os.path.splitext(data_file)
     file_name = os.path.basename(file_name)
     # check if file has already been formatted previously
-    if data_file.__contains__("Formatted"):
+    if 'Formatted' in os.path.basename(data_file):
         print(f"{file_name} has been formatted previously, using previously formatted file...")
         return
     
@@ -363,12 +363,12 @@ def format_raw_data(src_type, data_file, will_use_theoretical_vals):
             formatted_df = format_QCMi(data_df)
         elif src_type == 'Qsense' and ext == '.qsd':
             calibration_df = open_df_from_file("offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv")
-            formatted_df = data_df
+            formatted_df = dissipation_magnitude_adjustment(data_df)
         elif src_type == 'Qsense' or src_type == 'AWSensors':
             if not will_use_theoretical_vals:
                 calibration_df = open_df_from_file("offset_data/COPY-PASTE_OFFSET_VALUES_HERE.csv")
             else:
-                calibration_df = pd.DataFrame()
+                calibration_df = open_df_from_file("offset_data/theoretical_frequencies.csv")
             formatted_df = format_Qsense(data_df, calibration_df) if src_type == 'Qsense' else format_AWSensors(data_df, calibration_df)
         else:
             print("invalid option selected")

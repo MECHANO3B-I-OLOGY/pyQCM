@@ -28,7 +28,7 @@ STATS_FILE_HEADERS = {
     'raw_all_stats_dis.csv': "overtone,Ddis_average,Ddis_std_dev,Ddis_median,range_name,x_lower,x_upper,data_source",
     'Sauerbrey_stats.csv': "overtone,avg_Df,std_dev_Df,avg_Dm,std_dev_Dm,C,range_name,data_source",
     'Sauerbrey_ranges.csv': "range_name,lower_bound,upper_bound,data_source",
-    'sauerbrey_output.csv': "avg_Df,avg_Dm,range_name,data_source",
+    'sauerbrey_output.csv': "overtone,avg_Df,avg_Df_err,avg_Df_FIT,avg_Dm,avg_Dm_err,C,range_name,data_source",
     'thin_film_liquid_output.csv': "n*Df,bandwidth_shift,bandwidth_shift_FIT,range_name,data_source",
     'thin_film_air_output.csv': "sq_overtones,delta_gamma_norm,delta_gamma_norm_fit,delta_freqs_norm,delta_freq_norm_fit,range_name,data_source",
     'crystal_thickness_output.csv': "overtone,offset_vals,offset_vals_FIT",

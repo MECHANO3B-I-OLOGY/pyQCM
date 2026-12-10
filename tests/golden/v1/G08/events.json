@@ -1,0 +1,7 @@
+[
+ {
+  "kind": "warning",
+  "stage": "model:crystal_thickness",
+  "text": "Crystal thickness needs measured offsets.\n\nPlease select experimental offset values rather than theoretical."
+ }
+]

@@ -35,6 +35,13 @@ EXTRA_CSV = 'raw_data/extra.csv'
 PERTURB = 1 + 1e-6
 CHANGED_CELL = ('15000001.37', '15000001.38')
 
+# synthetic version pair for UNIT_CHANGES, dis_1 goes from 1e-6 plot units to absolute D
+UNIT_PAIR = ('va', 'vb')
+UNIT_SLIP = 1e6
+LISTED = (f'{SCN}/{CSV}:dis_1', 'dis_plot', 'dis_abs', ('DEV-1', 'DEV-2'))
+BOGUS = (f'{SCN}/{CSV}:nope', 'dis_plot', 'dis_abs', ('DEV-1',))
+LIMIT = (f'{SCN}/{FIG}:a0.ylim', 'dis_plot', 'dis_abs', ('DEV-1',))
+
 # fix-pass ids whose golden effect the plan lists, each needs a scenario that guards it.
 # B46 is left out, its effect is the Linux strict xfail flip and not a golden row
 EFFECT_IDS = (
@@ -95,13 +102,26 @@ def _changed_csv() -> Capture:
     return cap
 
 
-def _write_golden(root: Path, cap: Capture, exact: bool) -> None:
-    """Write cap as golden v0 of scenario S1 with a manifest that load_version accepts."""
+def _scaled_csv(cols: set[str]) -> Capture:
+    """The base capture with the named CSV columns times UNIT_SLIP."""
+    cap = _capture()
+    lines = cap.csvs[CSV].decode().splitlines()
+    head = lines[0].split(',')
+    rows = [head]
+    for line in lines[1:]:
+        cells = line.split(',')
+        rows.append([repr(float(c) * UNIT_SLIP) if h in cols else c for h, c in zip(head, cells)])
+    cap.csvs[CSV] = ('\n'.join(','.join(r) for r in rows) + '\n').encode()
+    return cap
+
+
+def _write_golden(root: Path, cap: Capture, exact: bool, version: str = VERSION) -> None:
+    """Write cap as a golden version of scenario S1 with a manifest that load_version accepts."""
     created = env_versions()
     if not exact:
         created['numpy'] = '0.0.0'
 
-    vdir = root / VERSION
+    vdir = root / version
     write_capture(cap, vdir / SCN)
     arts = {}
     for relpath in cap.figures:
@@ -111,7 +131,7 @@ def _write_golden(root: Path, cap: Capture, exact: bool) -> None:
     arts[compare.EVENTS_NAME] = 'events'
 
     manifest = {
-        'version': VERSION,
+        'version': version,
         'created_with': created,
         'scenarios': [SCN],
         'artifacts': {
@@ -253,6 +273,44 @@ def test_quantity_key_without_rule_raises(tmp_path: Path, exact: bool) -> None:
 
     with pytest.raises(ValueError, match='QUANTITY_RULES'):
         _report(golden, run)
+
+
+@pytest.mark.parametrize(
+    ('entries', 'ref_cols', 'new_cols', 'error'),
+    [
+        ([LISTED], {'dis_1'}, set(), None),
+        ([], {'dis_1'}, set(), 'dis_abs range'),
+        ([LISTED, BOGUS], {'dis_1'}, set(), 'match no changed key'),
+        ([LISTED, LISTED], {'dis_1'}, set(), 'twice'),
+        ([LISTED], {'dis_1', 'freq_1'}, set(), 'freq range'),
+        ([LISTED], {'dis_1'}, {'dis_1'}, r'dis_1 \(new\)'),
+        ([LISTED, LIMIT], {'dis_1'}, set(), 'axis limit'),
+    ],
+    ids=['passes', 'dropped', 'bogus', 'duplicate', 'unlisted_ref', 'listed_new', 'limit'],
+)
+def test_unit_changes_fail_closed(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    entries: list,
+    ref_cols: set[str],
+    new_cols: set[str],
+    error: str | None,
+) -> None:
+    """A listed unit change gives a units row with its DEV IDs, and every break raises."""
+    root = tmp_path / 'golden'
+    _write_golden(root, _scaled_csv(ref_cols), True, UNIT_PAIR[0])
+    _write_golden(root, _scaled_csv(new_cols), True, UNIT_PAIR[1])
+    ref = load_version(root, UNIT_PAIR[0], [SCN])
+    new = load_version(root, UNIT_PAIR[1], [SCN])
+    monkeypatch.setitem(compare.UNIT_CHANGES, UNIT_PAIR, entries)
+
+    if error is not None:
+        with pytest.raises(ValueError, match=error):
+            compare.diff_versions(ref, new)
+        return
+
+    rows = compare.diff_versions(ref, new)
+    assert [(r.anchor, r.status, r.waiver) for r in rows] == [(LISTED[0], 'units', 'DEV-1,DEV-2')]
 
 
 def test_scenarios_cover_guards() -> None:

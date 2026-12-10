@@ -1,0 +1,72 @@
+{
+ "axes": [
+  {
+   "collections": [
+    {
+     "edgecolors": [
+      "#000000ff"
+     ],
+     "type": "LineCollection"
+    }
+   ],
+   "containers": [
+    "ErrorbarContainer"
+   ],
+   "counts": {
+    "collections": 1,
+    "containers": 1,
+    "images": 0,
+    "lines": 3,
+    "patches": 0,
+    "texts": 0
+   },
+   "legend": [
+    "average",
+    "Linear fit:\ny = -13.7470x + 2.2050\nR\u00b2 = 0.9989",
+    "std dev",
+    "Sauerbrey mass: 247.2 ($\\frac{ng}{cm^2}$)"
+   ],
+   "lines": [
+    {
+     "color": "#000000ff",
+     "label": "average",
+     "linestyle": "None",
+     "marker": "o",
+     "markeredgecolor": "#000000ff",
+     "markerfacecolor": "#000000ff",
+     "markersize": 4.0
+    },
+    {
+     "color": "#000000ff",
+     "label": "_nolegend_",
+     "linestyle": "None",
+     "marker": ".",
+     "markeredgecolor": "#000000ff",
+     "markerfacecolor": "#000000ff",
+     "markersize": 6.0
+    },
+    {
+     "color": "#ff0000ff",
+     "label": "Linear fit:\ny = -13.7470x + 2.2050\nR\u00b2 = 0.9989",
+     "linestyle": "-",
+     "marker": "None",
+     "markeredgecolor": "#ff0000ff",
+     "markerfacecolor": "#ff0000ff",
+     "markersize": 6.0
+    }
+   ],
+   "texts": [],
+   "title": "Average Change in Frequency for Sauerbrey Mass\nfor Range: mid",
+   "xlabel": "Overtone order, $\\it{n}$",
+   "xscale": "linear",
+   "ylabel": "Average change in frequency, $\\it{\u0394f_{n}}$ (Hz)",
+   "yscale": "linear"
+  }
+ ],
+ "fig_legends": [],
+ "savefig": {
+  "dpi": 200.0,
+  "format": "png"
+ },
+ "suptitle": ""
+}

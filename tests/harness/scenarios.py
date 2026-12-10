@@ -9,7 +9,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 GOLDEN_ROOT = REPO / 'tests' / 'golden'
-GOLDEN_VERSION = 'v0'
+GOLDEN_VERSION = 'v1'
 # a version listed here stores every blob itself, with no ref into earlier versions
 SELF_CONTAINED_VERSIONS: frozenset[str] = frozenset()
 

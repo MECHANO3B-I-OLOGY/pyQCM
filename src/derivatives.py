@@ -7,7 +7,11 @@ Returns both the smoothed data and its derivative.
 """
 from typing import Sequence, Tuple, Optional
 
+import warnings
+
 import numpy as np
+
+DERIV_WINDOW = 61  # savgol window in samples, odd
 
 
 def seconds_to_window_length(seconds: float, x_arr: np.ndarray, y_len: int, min_window: int = 60) -> int:
@@ -35,8 +39,8 @@ def seconds_to_window_length(seconds: float, x_arr: np.ndarray, y_len: int, min_
     if delta <= 0:
         delta = 1.0
 
-    # approximate number of samples for the requested seconds
-    window = int(max(min_window, round(float(seconds) / delta)))
+    # fixed sample window, independent of the time unit of x
+    window = DERIV_WINDOW
     if window % 2 == 0:
         window += 1
     # cap to available data length
@@ -93,12 +97,22 @@ def calculate_derivative(y: Sequence, x: Sequence = None, method: str = 'savgol'
     if method != 'savgol':
         raise ValueError(f"Unsupported derivative method: {method}")
 
+    if y_len < DERIV_WINDOW:
+        warnings.warn(
+            f"derivative series has {y_len} samples, fewer than {DERIV_WINDOW}; returning unsmoothed gradient",
+            RuntimeWarning,
+            stacklevel=2,
+        )
+
     if y_len < 3:
         if y_len < 2:
             return np.zeros_like(y_arr), np.zeros_like(y_arr)
         dx = x_arr[1] - x_arr[0]
         deriv = np.array([(y_arr[1] - y_arr[0]) / dx, (y_arr[1] - y_arr[0]) / dx])
         return y_arr, deriv
+
+    if y_len < DERIV_WINDOW:
+        return y_arr, np.gradient(y_arr, x_arr)
 
     polyorder = min(3, smooth_window - 1)
     if x_len > 1:
@@ -127,7 +141,11 @@ def calculate_derivative(y: Sequence, x: Sequence = None, method: str = 'savgol'
         )
         return y_smooth, dy
     except Exception as exc:
-        print(f"derivatives.calculate_derivative falling back to np.gradient because Savitzky-Golay failed: {exc}")
+        warnings.warn(
+            f"Savitzky-Golay failed ({exc}); returning unsmoothed gradient",
+            RuntimeWarning,
+            stacklevel=2,
+        )
         # Fallback: try to smooth with gradient
         y_smooth = y_arr  # Just return raw if smoothing fails
         dy = np.gradient(y_arr, x_arr)

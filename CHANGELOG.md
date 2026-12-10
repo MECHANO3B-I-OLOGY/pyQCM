@@ -1,23 +1,89 @@
-### WIP
-
-bug fixes:
-
-format changes:
-- matplotlib, use font family, not fontname
-- for input altered flag, prompt user with warning message
-
-features:
-
-optimizations/refactoring: 
-- remove latex features
-- refactor analyze() to put each opt into its own function
-
-waiting on data: 
-- thin film in air data to test accuracy of corresponding model
-- full gordon-kanazawa data
-
 ### CHANGE LOG
 
+#### Colossal Refactor and Bug Fixing
+- started refactoring main.py and src/ into a package, with every change in output numbers checked against saved reference outputs
+- added reproducibility tests in tests/
+    - a headless runner drives the current code through 9 scenarios on the sample files and saves every figure's plotted data, output csv, and popup to tests/golden
+    - a comparison tool reports any changed number and checks units, so a factor of 1e6 cannot pass as a small difference
+    - a tests job in the GitHub workflow runs on Windows and Ubuntu, with the pinned requirements and with current package versions
+    - added pyproject.toml, requirements-pinned.txt, requirements-new.txt, and constraints-pinned.txt
+- fixed bugs that change output numbers (reference outputs regenerated in tests/golden/v1)
+    - the Df/n and Df/n fit columns of thin_film_air_output.csv held copies of the bandwidth columns, now they hold the Df/n data and its own fit
+    - linear fits use exact least squares (numpy polyfit) instead of curve_fit from a fixed start, which stopped early and gave different answers on different scipy versions
+        - on the sample data a raw-data drift slope moved 13%, and the other fits moved 6e-6 relative or less
+    - Sauerbrey frequency averages are no longer cast to 32-bit floats
+    - thin film error bars no longer accumulate error across overtones
+    - the bandwidth error bar uses sigma_D * f_n / 2 instead of a formula that came out about 1e6 too small
+    - derivative smoothing uses a fixed 61-sample window, so derivative plots in min or hr are no longer over-smoothed
+    - raw interactive plot dissipation stats are no longer divided by 1e6
+    - the formatted csv of a .qsd file stores absolute dissipation like the other devices
+    - .qsd formatting blanks invalid cells instead of dropping the whole row, which also keeps the t=0 row
+    - QSense theoretical mode unnormalizes, scales dissipation, and adds the theoretical frequencies the same way offset mode does
+    - the temperature plot starts at the baseline start like the frequency and dissipation plots
+    - a range selected from the first sample (shifted time 0) is no longer dropped from Sauerbrey, averages, and Gordon-Kanazawa
+    - crystal thickness refuses theoretical values, since fitting the theoretical table would be circular
+    - crystal thickness starts its fit from v_q / (2 f1) instead of 1 m
+- fixed bugs that leave the sample outputs unchanged
+    - the data_source column lists each range's own file(s) instead of the first file for every range
+    - a comma in a range name or file name no longer breaks the stats file
+    - an unreadable stats file shows an error instead of being wiped
+    - stats files use one lowercase name, so Linux runs find their saved ranges
+    - a raw file inside a folder with "Formatted" in its name is now formatted
+    - dissipation shifts that look scaled by 1e6 raise an error instead of being silently divided by 1e6
+    - range stats skip NaN samples and warn how many were dropped out of how many total
+    - linear fits on fewer than 2 points or on NaN raise an error instead of returning a number
+    - derivatives of series shorter than 61 samples warn before falling back to an unsmoothed gradient
+    - standalone builds seed sauerbrey_output.csv with the full 9-column header
+
+#### b.1.4.1 - We're so back baby
+- rewrote .qsd reading
+    - the file is read block by block instead of at fixed offsets
+    - each block's overtone comes from the file's own settings, so files that skip the fundamental or other overtones get the right labels
+    - overtones that were not exported are skipped
+    - overtones whose recording was briefly interrupted (data saved in more than one segment) sit on a shared time grid with NaN in the missing samples, so every overtone stays aligned in time
+    - time zero is the first valid timestamp across all overtones, in seconds
+    - a corrupt or truncated file raises an error with the byte offset instead of being padded with zeros
+    - `python -m src.format_qsd <file.qsd>` prints each block's overtone, sample count, recording segments, and first missing samples
+- reworked the standalone builds and added a Linux build
+    - one GitHub workflow replaces the separate Windows and macOS workflows
+    - the workflow builds Windows, macOS (Apple Silicon and Intel), and Linux x86_64 packages, smoke-tests each one from a different folder, and attaches them to a draft release when a b.* tag is pushed
+    - standalone builds keep their data folder next to the executable on Windows and Linux, and in ~/Documents/pyQCM on macOS
+    - the bundled defaults are copied into the data folder without overwriting existing files
+    - macOS builds use the python.org Python 3.10.11, since tkinter failed with the Intel Python from setup-python (Tcl/Tk mismatch)
+    - macOS builds run on macOS 12 or later (Apple Silicon) and 11 or later (Intel)
+    - the Linux build targets glibc 2.35 (Ubuntu 22.04)
+    - main.py takes a --smoke-test flag that formats the sample files and closes
+- fixed text rendering on Linux
+    - UI labels and popups swap characters the Tk font cannot draw (Greek Delta, the degree sign, and superscripts) for ASCII text on Linux Tk builds without Xft, and change nothing on Windows and macOS
+    - plots fall back to DejaVu Sans for characters the chosen font lacks
+- removed tk and datetime from requirements.txt
+- updated the README with install steps for each OS, a what's new section, contributor credit, and the citation
+
+#### b.1.4.0
+Contributed by [Benjamin Huefner](https://github.com/BenjaminHuefner)
+- added standalone Windows and macOS apps built with PyInstaller (spec files and GitHub workflows), so no Python installation is needed
+- added interactive baseline selection, a preview plot with draggable bars that sets the baseline start and end times
+- added derivative plots of Delta f and Delta D with Savitzky-Golay smoothing, for clean data
+- added a button that exports the smoothed signals and their derivatives to frequency_derivatives.csv and dissipation_derivatives.csv
+- modeling plot legends report the R^2 of the linear fit
+- thin film in liquid reports the shear dependent compliance in 1/MPa (assuming water) in the plot legend
+- thin film in liquid rescales dissipation shifts that look scaled by 1e6
+- added support for a newer .qsd byte format and handled truncated .qsd input (both replaced by the b.1.4.1 reader)
+- added a devcontainer (Python 3.10 with a desktop for tkinter) for GitHub Codespaces
+- removed pathlib from requirements.txt
+
+#### b.1.3.0
+- fixed .qsd files whose time array is one entry shorter than the data
+- disabled temperature plotting for QSense and AWSensors files, with a note in the file type warning
+
+#### b.1.2.9
+- fixed thin film error bars failing on negative errors by drawing their absolute value
+
+#### b.1.2.8
+- fixed the thin film models when some overtones are not selected, by setting their error to 0
+- added tk to requirements.txt
+
+#### b.1.2.7
 8/1
 - fixed bug that causes modelling error popups to not show
 - fixed modelling function calls
@@ -25,6 +91,7 @@ waiting on data:
 7/29
 - ensure that qcmd-plots/modeling exists and create it if not
 
+#### b.1.2.6 (JOSS release) and earlier
 7/5
 - paper adjustments
     - spaces between text and citations

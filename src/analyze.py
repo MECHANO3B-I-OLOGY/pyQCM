@@ -6,6 +6,7 @@ Last Modified: 1/3/2024
 
 from tkinter import *
 import os
+import csv
 from datetime import time
 import numpy as np
 import pandas as pd
@@ -97,7 +98,7 @@ def export_derivative_csvs(input_obj, output_dir: str = 'qcmd-plots'):
                 y_series = data_df[ch]
 
                 # unit conversion for dissipation channels (do this before slope correction)
-                if ch.__contains__('dis') and not input_obj.is_qsd:
+                if ch.__contains__('dis'):
                     y_series = y_series * 1000000
 
                 # apply slope correction if requested (only for clean path)
@@ -167,7 +168,7 @@ class Analysis:
     def __init__(self, fn):
         file_name, _ = os.path.splitext(fn)
         file_name = os.path.basename(file_name)
-        if fn.__contains__("Formatted"):
+        if "Formatted" in os.path.basename(fn):
             self.formatted_fn = fn
         else:
             self.formatted_fn = f"raw_data/Formatted-{file_name}.csv"
@@ -426,8 +427,7 @@ def find_nearest_time(time, df, time_col_name, is_relative_time):
     """    
     # locate where baseline starts/ends
     if is_relative_time:
-        time_df = df.iloc[(df[time_col_name] - int(time)).abs().argsort()[:1]]
-        base_t0_ind = time_df.index[0]
+        base_t0_ind = (df[time_col_name] - int(time)).abs().idxmin()
     else:
         time_df = df[df[time_col_name].str.contains(time)]
 
@@ -514,12 +514,15 @@ def prepare_stats_file(header, which_range, src_fn, stats_fn):
     try: # try to open df from stats csv
         try:
             temp_df = pd.read_csv(stats_fn)
-        except Exception as e:
+        except (FileNotFoundError, pd.errors.EmptyDataError) as e:
             print(f"err 1: {e}")
             print("Creating modeling file...")
-            with open(stats_fn, 'w') as creating_new_modeling_file: 
+            with open(stats_fn, 'w') as creating_new_modeling_file:
                 creating_new_modeling_file.write('')
             temp_df = pd.read_csv(stats_fn)
+        except Exception as e: # unreadable file is left untouched
+            Exceptions.error_popup(f"Could not read stats file {stats_fn}: {e}")
+            raise
         if '' in temp_df['range_name'].unique(): # remove potentially erroneous range inputs
             temp_df = temp_df.loc[temp_df['range_name'] != '']
             save_flag = True
@@ -531,7 +534,10 @@ def prepare_stats_file(header, which_range, src_fn, stats_fn):
             save_flag = True
         if save_flag:
             temp_df.to_csv(stats_fn, float_format="%.16E", index=False) # save updated stats file
-    except (FileNotFoundError, pd.errors.EmptyDataError, KeyError) as e: # make new file if stats file not found
+    except KeyError as e: # readable file with a missing column is left untouched
+        Exceptions.error_popup(f"Stats file {stats_fn} is missing column {e}")
+        raise
+    except (FileNotFoundError, pd.errors.EmptyDataError) as e: # make new file if stats file not found
         print(f"err 2: {e}")
         print("making new stats file...")
         with open(stats_fn, 'w') as new_file:
@@ -557,39 +563,61 @@ def range_statistics(df, imin, imax, overtone_sel, which_range, which_fmt, fn):
         if ov[1]:
             which_overtones.append(ov[0])
     
+    # an all-NaN selected overtone raises before any file is opened, so nothing is written
+    for ov in which_overtones:
+        y_win = df[ov][imin:imax]
+        if len(y_win) > 0 and y_win.isna().all():
+            msg = f"Overtone {ov} has no valid samples (all NaN) in range {which_range}."
+            print(msg)
+            Exceptions.error_popup(msg)
+            raise ValueError(msg)
+
     # open stat files, either raw or clean as spec'd by user in var 'which_fmt'
-    dis_stat_file = open(f"selected_ranges/{which_fmt.upper()}_all_stats_dis.csv", 'a')
-    rf_stat_file = open(f"selected_ranges/{which_fmt.upper()}_all_stats_rf.csv", 'a')
+    dis_stat_file = open(f"selected_ranges/{which_fmt}_all_stats_dis.csv", 'a')
+    rf_stat_file = open(f"selected_ranges/{which_fmt}_all_stats_rf.csv", 'a')
+    dis_writer = csv.writer(dis_stat_file, lineterminator='\n')
+    rf_writer = csv.writer(rf_stat_file, lineterminator='\n')
 
     # statistical analysis for all desired overtones using range of selection
     x_data = df["Time"]
     x_sel = x_data[imin:imax]
+    dropped = [] # per-overtone NaN drop notes, one popup per selection
     for overtone in overtone_sel:
         ov = overtone[0] # label of current overtone
         if overtone[1]: # if current overtone selected for plotting
             y_data = df[ov]
             y_sel = y_data[imin:imax]
-            if ov.__contains__('dis'):
+            if ov.__contains__('dis') and which_fmt == 'clean':
                 y_sel = y_sel / 1000000 # unit conversion since multiplied up by 10^6 earlier in code
+            n_total = len(y_sel)
+            n_nan = int(y_sel.isna().sum())
+            if n_nan > 0: # stats use the non-NaN samples only
+                dropped.append(f"{ov}: dropped {n_nan} of {n_total} samples (NaN)")
+                y_sel = y_sel[y_sel.notna()]
             mean_y = np.average(y_sel)
             std_dev_y = np.std(y_sel)
             median_y = np.median(y_sel)
         
             if ov.__contains__('freq'): # save frequency stats to frequency stat file
-                rf_stat_file.write(f"{ov},{mean_y:.16E},{std_dev_y:.16E},{median_y:.16E},{which_range},{np.min(x_sel)},{np.max(x_sel)},{fn}\n")
+                rf_writer.writerow([ov, f"{mean_y:.16E}", f"{std_dev_y:.16E}", f"{median_y:.16E}", which_range, f"{np.min(x_sel)}", f"{np.max(x_sel)}", fn])
             elif ov.__contains__('dis'): # save dissipation stats to dissipation stat file
-                dis_stat_file.write(f"{ov},{mean_y:.16E},{std_dev_y:.16E},{median_y:.16E},{which_range},{np.min(x_sel)},{np.max(x_sel)},{fn}\n")
+                dis_writer.writerow([ov, f"{mean_y:.16E}", f"{std_dev_y:.16E}", f"{median_y:.16E}", which_range, f"{np.min(x_sel)}", f"{np.max(x_sel)}", fn])
         
         else: # if overtone not selected, save as 0s (necessary for functionality in modeling.py)
             print(f"\n{ov} not selected\n")
             if ov.__contains__('freq'):
-                rf_stat_file.write(f"{ov},{0:.16E},{0:.16E},{0:.16E},{which_range},{0:.16E},{0:.16E},{fn}\n")
+                rf_writer.writerow([ov, f"{0:.16E}", f"{0:.16E}", f"{0:.16E}", which_range, f"{0:.16E}", f"{0:.16E}", fn])
 
             elif ov.__contains__('dis'):
-                dis_stat_file.write(f"{ov},{0:.16E},{0:.16E},{0:.16E},{which_range},{0:.16E},{0:.16E},{fn}\n")
+                dis_writer.writerow([ov, f"{0:.16E}", f"{0:.16E}", f"{0:.16E}", which_range, f"{0:.16E}", f"{0:.16E}", fn])
     
     dis_stat_file.close()
     rf_stat_file.close()
+
+    if dropped:
+        msg = f"Range {which_range}: " + "; ".join(dropped)
+        print(msg)
+        Exceptions.warning_popup(msg)
 
 def save_calibration_data(df, imin, imax, which_plots, range, fn):
     """DEPRECATED
@@ -1068,6 +1096,7 @@ def analyze_data(input):
             base_t0_ind = find_nearest_time(t0_str, df, analysis.abs_time_col, input.is_relative_time) # baseline correction
         df = df[base_t0_ind:] # baseline correction
         df = df.reset_index(drop=True)
+        t_ref = df[analysis.time_col].iloc[0] # time of baseline start row, temperature plot starts here too
         # find baseline and grab values from baseline for avg
         if input.is_relative_time: 
             base_tf_ind = find_nearest_time(input.rel_tf, df, analysis.time_col, input.is_relative_time) # baseline correction
@@ -1116,8 +1145,7 @@ def analyze_data(input):
             
             x_time = data_df[analysis.time_col]
             y_freq = data_df[clean_freqs[i]]
-            if not input.is_qsd:
-                data_df[clean_disps[i]] *= 1000000 # magnitude conversion
+            data_df[clean_disps[i]] *= 1000000 # magnitude conversion
             y_dis = data_df[clean_disps[i]]
 
             if input.will_correct_slope:
@@ -1189,6 +1217,8 @@ def analyze_data(input):
         if input.will_plot_temp_v_time:
             tempVtime_fig = plt.figure()
             tempVtime_ax = tempVtime_fig.add_subplot(111)
+            temperature_df = temperature_df[temperature_df[analysis.temp_time_col] >= t_ref].copy() # start at baseline like freq and dis
+            temperature_df[analysis.temp_time_col] -= t_ref
             temperature_df[analysis.temp_time_col] /= get_time_scale_divisor(plot_customs['time_scale'])
             plot_temp_v_time(tempVtime_fig, tempVtime_ax, temperature_df[analysis.temp_time_col].values, temperature_df[analysis.temp_col].values, plot_customs['time_scale'])    
 
