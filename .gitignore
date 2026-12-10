@@ -9,13 +9,12 @@ qcmd-plots/*.zip
 
 !qcmd-plots/.gitkeep
 
-
-
 qcmd-plots/modeling/*.png
 qcmd-plots/modeling/*.tiff
 qcmd-plots/modeling/*.pdf
 
 !qcmd-plots/modeling/.gitkeep
+_notes.md
 
 raw_data/*
 !raw_data/.gitkeep
